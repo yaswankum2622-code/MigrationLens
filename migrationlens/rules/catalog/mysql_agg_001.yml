@@ -1,0 +1,20 @@
+rule_id: MYSQL_AGG_001
+name: MySQL GROUP_CONCAT aggregate
+category: Unsupported function
+severity: critical
+risk_level: WILL_BREAK
+pattern: GROUP_CONCAT
+match_type: contains
+explanation: GROUP_CONCAT is MySQL-specific. PostgreSQL uses string_agg for string aggregation.
+postgres_fix: "string_agg(actor.name, ',')"
+base_score: 86
+confidence: 0.95
+references:
+  - https://www.postgresql.org/docs/current/functions-aggregate.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT GROUP_CONCAT(actor.name) FROM actor"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT string_agg(actor.name, ',') FROM actor"
+    expected_finding: false

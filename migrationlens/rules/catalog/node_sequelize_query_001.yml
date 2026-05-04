@@ -1,0 +1,21 @@
+rule_id: NODE_SEQUELIZE_QUERY_001
+name: Sequelize raw SQL
+category: ORM migration risk
+severity: high
+risk_level: MIGHT_BREAK
+pattern: 'sequelize\.query|Sequelize\.literal'
+match_type: regex
+source_dialect: node
+explanation: Sequelize raw SQL and literals can preserve MySQL-only syntax through an ORM migration.
+postgres_fix: "Review raw SQL/literals and rewrite MySQL functions and pagination for PostgreSQL."
+base_score: 58
+confidence: 0.9
+references:
+  - https://sequelize.org/docs/v6/core-concepts/raw-queries/
+test_fixtures:
+  - name: positive_example
+    input: "sequelize.query('SELECT GROUP_CONCAT(name) FROM actor')"
+    expected_finding: true
+  - name: negative_example
+    input: "Actor.findAll()"
+    expected_finding: false

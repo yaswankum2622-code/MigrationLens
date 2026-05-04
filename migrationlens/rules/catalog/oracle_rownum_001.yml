@@ -1,0 +1,21 @@
+rule_id: ORACLE_ROWNUM_001
+name: Oracle ROWNUM pagination
+category: Oracle SQL dialect incompatibility
+severity: high
+risk_level: MIGHT_BREAK
+pattern: '\bROWNUM\b'
+match_type: regex
+source_dialect: oracle
+explanation: Oracle ROWNUM pagination semantics differ from PostgreSQL LIMIT/OFFSET and window-function patterns.
+postgres_fix: "Use LIMIT/OFFSET or row_number() over (...) depending on ordering semantics."
+base_score: 66
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/queries-limit.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT * FROM employees WHERE ROWNUM <= 10"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT * FROM employees LIMIT 10"
+    expected_finding: false

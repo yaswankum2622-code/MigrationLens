@@ -1,0 +1,21 @@
+rule_id: NODE_PRISMA_QUERY_RAW_001
+name: Prisma raw SQL
+category: ORM migration risk
+severity: high
+risk_level: MIGHT_BREAK
+pattern: "$queryRaw"
+match_type: contains
+source_dialect: node
+explanation: Prisma raw SQL can embed MySQL-specific syntax that bypasses Prisma portability.
+postgres_fix: "Rewrite raw SQL for PostgreSQL or replace with typed Prisma query APIs."
+base_score: 58
+confidence: 0.9
+references:
+  - https://www.prisma.io/docs/orm/prisma-client/using-raw-sql
+test_fixtures:
+  - name: positive_example
+    input: "prisma.$queryRaw`SELECT JSON_EXTRACT(profile, '$.city') FROM customer`"
+    expected_finding: true
+  - name: negative_example
+    input: "prisma.customer.findMany()"
+    expected_finding: false

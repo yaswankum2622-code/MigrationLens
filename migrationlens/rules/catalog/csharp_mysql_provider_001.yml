@@ -1,0 +1,21 @@
+rule_id: CSHARP_MYSQL_PROVIDER_001
+name: EF Core MySQL provider
+category: ORM migration risk
+severity: high
+risk_level: MIGHT_BREAK
+pattern: 'UseMySql|Pomelo'
+match_type: regex
+source_dialect: csharp
+explanation: EF Core MySQL provider configuration changes type mappings and SQL generation and must be replaced for PostgreSQL.
+postgres_fix: "Use Npgsql EF Core provider and review migrations/type mappings."
+base_score: 62
+confidence: 0.9
+references:
+  - https://www.npgsql.org/efcore/
+test_fixtures:
+  - name: positive_example
+    input: "options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));"
+    expected_finding: true
+  - name: negative_example
+    input: "options.UseNpgsql(connectionString);"
+    expected_finding: false

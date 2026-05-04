@@ -1,0 +1,20 @@
+rule_id: MYSQL_ORM_SQLA_004
+name: SQLAlchemy MySQL large text/blob types
+category: ORM migration risk
+severity: high
+risk_level: MIGHT_BREAK
+pattern: MEDIUMTEXT
+match_type: import_statement
+explanation: MySQL MEDIUMTEXT and LONGBLOB are dialect-specific SQLAlchemy types; PostgreSQL generally uses Text and LargeBinary/bytea.
+postgres_fix: "Use sqlalchemy.Text or sqlalchemy.LargeBinary for PostgreSQL-compatible models."
+base_score: 60
+confidence: 0.86
+references:
+  - https://docs.sqlalchemy.org/en/20/dialects/postgresql.html
+test_fixtures:
+  - name: positive_example
+    input: "from sqlalchemy.dialects.mysql import MEDIUMTEXT, LONGBLOB"
+    expected_finding: true
+  - name: negative_example
+    input: "from sqlalchemy import Text, LargeBinary"
+    expected_finding: false

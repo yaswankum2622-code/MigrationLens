@@ -1,0 +1,3721 @@
+{
+  "generated_at": "2026-05-04T11:49:15.648330",
+  "code_path": "data\\demo_sakila\\app",
+  "files_scanned": 6,
+  "schema_summary": {},
+  "schema_impact_summary": {},
+  "validation_summary": {
+    "validation_mode": "sqlglot",
+    "requested_validation_mode": "sqlglot",
+    "validated_count": 22,
+    "needs_review_count": 15,
+    "failed_count": 0,
+    "postgres_dsn_configured": false,
+    "postgres_dsn_masked": "",
+    "postgres_sandbox_available": false,
+    "postgres_sandbox_used": false,
+    "prepare_success_count": 0,
+    "explain_success_count": 0,
+    "sandbox_warnings": []
+  },
+  "llm_summary": {
+    "llm_enabled": false,
+    "llm_model": null,
+    "improved_findings": 0,
+    "fallback_used": true,
+    "fallback_count": 37,
+    "redaction_count": 0
+  },
+  "security_summary": {
+    "security_redaction_enabled": true,
+    "redaction_count": 5,
+    "redaction_types": [
+      "database_url"
+    ]
+  },
+  "storage_summary": {},
+  "touchpoints": [
+    {
+      "file_path": "data\\demo_sakila\\app\\config\\database.py",
+      "line_number": 3,
+      "function_name": null,
+      "touchpoint_type": "connection_url",
+      "source_text": "mysql+pymysql://***:***@localhost:3306/sakila",
+      "context": "DATABASE_URL = \"mysql+pymysql://***:***@localhost:3306/sakila\"",
+      "confidence": 0.95,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Assign",
+        "start_line": 3,
+        "end_line": 3,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 3,
+        "cst_node_type": "string_content"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\config\\database.py",
+      "line_number": 3,
+      "function_name": null,
+      "touchpoint_type": "connection_url",
+      "source_text": "mysql+pymysql://***:***@localhost:3306/sakila",
+      "context": "\"mysql+pymysql://***:***@localhost:3306/sakila\"",
+      "confidence": 0.9,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Constant",
+        "start_line": 3,
+        "end_line": 3,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 3,
+        "cst_node_type": "string_content"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\models\\order.py",
+      "line_number": 2,
+      "function_name": null,
+      "touchpoint_type": "import_statement",
+      "source_text": "from sqlalchemy.dialects.mysql import INTEGER, LONGBLOB, MEDIUMTEXT, TINYINT",
+      "context": "from sqlalchemy.dialects.mysql import INTEGER, LONGBLOB, MEDIUMTEXT, TINYINT",
+      "confidence": 0.95,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "ImportFrom",
+        "start_line": 2,
+        "end_line": 2,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 9,
+        "cst_node_type": "import_from_statement"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\models\\order.py",
+      "line_number": 12,
+      "function_name": null,
+      "touchpoint_type": "table_option",
+      "source_text": "mysql_charset=utf8mb4",
+      "context": "\"utf8mb4\"",
+      "confidence": 0.95,
+      "metadata": {
+        "option": "mysql_charset",
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Constant",
+        "start_line": 12,
+        "end_line": 12,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 9,
+        "cst_node_type": "keyword_argument"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\models\\order.py",
+      "line_number": 13,
+      "function_name": null,
+      "touchpoint_type": "table_option",
+      "source_text": "mysql_engine=InnoDB",
+      "context": "\"InnoDB\"",
+      "confidence": 0.95,
+      "metadata": {
+        "option": "mysql_engine",
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Constant",
+        "start_line": 13,
+        "end_line": 13,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 9,
+        "cst_node_type": "keyword_argument"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\models\\order.py",
+      "line_number": 18,
+      "function_name": "order_status_rollup",
+      "touchpoint_type": "orm_call",
+      "source_text": "func.group_concat(orders.c.status)",
+      "context": "func.group_concat(orders.c.status)",
+      "confidence": 0.95,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Call",
+        "parse_success": true,
+        "parse_error": null,
+        "detected_functions": [
+          "GROUP_CONCAT"
+        ],
+        "detected_tables": [],
+        "start_line": 18,
+        "end_line": 18,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 9,
+        "cst_node_type": "call"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\reports\\sales.py",
+      "line_number": 5,
+      "function_name": "actor_rollup",
+      "touchpoint_type": "sqlalchemy_text",
+      "source_text": "\n        SELECT c.customer_id, GROUP_CONCAT(a.name ORDER BY a.name SEPARATOR ',') AS actors\n        FROM customer c\n        JOIN rental r ON r.customer_id = c.customer_id\n        JOIN inventory i ON i.inventory_id = r.inventory_id\n        JOIN film_actor fa ON fa.film_id = i.film_id\n        JOIN actor a ON a.actor_id = fa.actor_id\n        GROUP BY c.customer_id\n        ",
+      "context": "text(\n        \"\"\"\n        SELECT c.customer_id, GROUP_CONCAT(a.name ORDER BY a.name SEPARATOR ',') AS actors\n        FROM customer c\n        JOIN rental r ON r.customer_id = c.customer_id\n        JOIN inventory i ON i.inventory_id = r.inventory_id\n        JOIN film_actor fa ON fa.film_id = i.film_id\n        JOIN actor a ON a.actor_id = fa.actor_id\n        GROUP BY c.customer_id\n        \"\"\"\n    )",
+      "confidence": 0.95,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Call",
+        "parse_success": true,
+        "parse_error": null,
+        "detected_functions": [
+          "GROUPCONCAT"
+        ],
+        "detected_tables": [
+          "actor",
+          "customer",
+          "film_actor",
+          "inventory",
+          "rental"
+        ],
+        "start_line": 5,
+        "end_line": 15,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 13,
+        "cst_node_type": "call"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\reports\\sales.py",
+      "line_number": 20,
+      "function_name": "call_rewards",
+      "touchpoint_type": "sql_assignment",
+      "source_text": "CALL rewards.calculate_tier(%s)",
+      "context": "query = \"CALL rewards.calculate_tier(%s)\"",
+      "confidence": 0.9,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Assign",
+        "parse_success": true,
+        "parse_error": null,
+        "detected_functions": [],
+        "detected_tables": [],
+        "start_line": 20,
+        "end_line": 20,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 13,
+        "cst_node_type": "string_content"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\reports\\sales.py",
+      "line_number": 25,
+      "function_name": "payment_export",
+      "touchpoint_type": "sql_assignment",
+      "source_text": "\n    SELECT DATE_FORMAT(payment.payment_date, '%Y-%m-%d') AS paid_on,\n           NOW() AS exported_at,\n           SYSDATE() AS mysql_clock\n    FROM payment\n    ",
+      "context": "query = \"\"\"\n    SELECT DATE_FORMAT(payment.payment_date, '%Y-%m-%d') AS paid_on,\n           NOW() AS exported_at,\n           SYSDATE() AS mysql_clock\n    FROM payment\n    \"\"\"",
+      "confidence": 0.9,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Assign",
+        "parse_success": true,
+        "parse_error": null,
+        "detected_functions": [
+          "NOW",
+          "SYSDATE",
+          "TIMETOSTR",
+          "TSORDSTOTIMESTAMP"
+        ],
+        "detected_tables": [
+          "payment"
+        ],
+        "start_line": 25,
+        "end_line": 30,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 13,
+        "cst_node_type": "string_content"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\routes\\customer.py",
+      "line_number": 2,
+      "function_name": "list_customers",
+      "touchpoint_type": "sql_assignment",
+      "source_text": "\n    SELECT customer_id, first_name, JSON_EXTRACT(customer.profile, '$.city') AS city\n    FROM customer\n    WHERE JSON_EXTRACT(customer.profile, '$.city') = %s\n    ORDER BY customer_id\n    LIMIT 20, 10\n    ",
+      "context": "query = \"\"\"\n    SELECT customer_id, first_name, JSON_EXTRACT(customer.profile, '$.city') AS city\n    FROM customer\n    WHERE JSON_EXTRACT(customer.profile, '$.city') = %s\n    ORDER BY customer_id\n    LIMIT 20, 10\n    \"\"\"",
+      "confidence": 0.9,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Assign",
+        "parse_success": false,
+        "parse_error": "Required keyword: 'this' missing for <class 'sqlglot.expressions.core.Mod'>. Line 5, Col: 12.\n  le, '$.city') AS city\n    FROM customer\n    WHERE JSON_EXTRACT(customer.profile, '$.city') = %s\n    \u001b[4mORDER BY\u001b[0m customer_id\n    LIMIT 20, 10\n    ",
+        "detected_functions": [],
+        "detected_tables": [],
+        "start_line": 2,
+        "end_line": 8,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 20,
+        "cst_node_type": "string_content"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\routes\\customer.py",
+      "line_number": 13,
+      "function_name": "load_order",
+      "touchpoint_type": "sql_assignment",
+      "source_text": "SELECT * FROM `orders` WHERE order_id = {expr}",
+      "context": "sql = f\"SELECT * FROM `orders` WHERE order_id = {order_id}\"",
+      "confidence": 0.9,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Assign",
+        "parse_success": true,
+        "parse_error": null,
+        "detected_functions": [
+          "STRUCT"
+        ],
+        "detected_tables": [
+          "orders"
+        ],
+        "start_line": 13,
+        "end_line": 13,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 20,
+        "cst_node_type": "string_content"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\routes\\customer.py",
+      "line_number": 18,
+      "function_name": "inactive_customers",
+      "touchpoint_type": "sql_assignment",
+      "source_text": "SELECT * FROM customer WHERE created_at = '0000-00-00'",
+      "context": "sql = \"SELECT * FROM customer WHERE created_at = '0000-00-00'\"",
+      "confidence": 0.9,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Assign",
+        "parse_success": true,
+        "parse_error": null,
+        "detected_functions": [],
+        "detected_tables": [
+          "customer"
+        ],
+        "start_line": 18,
+        "end_line": 18,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 20,
+        "cst_node_type": "string_content"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\routes\\customer.py",
+      "line_number": 23,
+      "function_name": "profile_filters",
+      "touchpoint_type": "sql_assignment",
+      "source_text": "\n    SELECT JSON_UNQUOTE(JSON_OBJECT('city', 'Pune')) AS city_text\n    FROM customer\n    WHERE JSON_CONTAINS(customer.profile, JSON_OBJECT('city', 'Pune'))\n    ",
+      "context": "query = \"\"\"\n    SELECT JSON_UNQUOTE(JSON_OBJECT('city', 'Pune')) AS city_text\n    FROM customer\n    WHERE JSON_CONTAINS(customer.profile, JSON_OBJECT('city', 'Pune'))\n    \"\"\"",
+      "confidence": 0.9,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Assign",
+        "parse_success": true,
+        "parse_error": null,
+        "detected_functions": [
+          "JSONOBJECT",
+          "JSON_CONTAINS",
+          "JSON_UNQUOTE"
+        ],
+        "detected_tables": [
+          "customer"
+        ],
+        "start_line": 23,
+        "end_line": 27,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 20,
+        "cst_node_type": "string_content"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\routes\\customer.py",
+      "line_number": 32,
+      "function_name": "customer_name_fallback",
+      "touchpoint_type": "sql_assignment",
+      "source_text": "\n    SELECT IFNULL(customer.email, 'unknown') AS email,\n           CONCAT_WS(' ', customer.first_name, customer.last_name) AS full_name\n    FROM customer\n    ",
+      "context": "query = \"\"\"\n    SELECT IFNULL(customer.email, 'unknown') AS email,\n           CONCAT_WS(' ', customer.first_name, customer.last_name) AS full_name\n    FROM customer\n    \"\"\"",
+      "confidence": 0.9,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Assign",
+        "parse_success": true,
+        "parse_error": null,
+        "detected_functions": [
+          "COALESCE",
+          "CONCATWS"
+        ],
+        "detected_tables": [
+          "customer"
+        ],
+        "start_line": 32,
+        "end_line": 36,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 20,
+        "cst_node_type": "string_content"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\routes\\customer.py",
+      "line_number": 13,
+      "function_name": "load_order",
+      "touchpoint_type": "dynamic_sql",
+      "source_text": "f\"SELECT * FROM `orders` WHERE order_id = {order_id}\"",
+      "context": "f\"SELECT * FROM `orders` WHERE order_id = {order_id}\"",
+      "confidence": 0.8,
+      "metadata": {
+        "dynamic_reason": "f-string SQL construction",
+        "parser_backend": "ast",
+        "parser_fallback_used": false,
+        "node_type": "JoinedStr",
+        "start_line": 13,
+        "end_line": 13
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\services\\schema_checks.py",
+      "line_number": 2,
+      "function_name": "mysql_type_migration_notes",
+      "touchpoint_type": "sql_assignment",
+      "source_text": "\n    CREATE TABLE migration_probe (\n      active TINYINT(1) NOT NULL DEFAULT 1,\n      status ENUM('new','paid','shipped','cancelled') NOT NULL,\n      customer_id INT UNSIGNED NOT NULL\n    )\n    ",
+      "context": "query = \"\"\"\n    CREATE TABLE migration_probe (\n      active TINYINT(1) NOT NULL DEFAULT 1,\n      status ENUM('new','paid','shipped','cancelled') NOT NULL,\n      customer_id INT UNSIGNED NOT NULL\n    )\n    \"\"\"",
+      "confidence": 0.9,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Assign",
+        "parse_success": true,
+        "parse_error": null,
+        "detected_functions": [],
+        "detected_tables": [
+          "migration_probe"
+        ],
+        "start_line": 9,
+        "end_line": 9,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 5,
+        "cst_node_type": "call"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\services\\schema_checks.py",
+      "line_number": 13,
+      "function_name": "procedure_body_example",
+      "touchpoint_type": "sql_assignment",
+      "source_text": "\n    DELIMITER //\n    CREATE PROCEDURE rewards.recalculate()\n    BEGIN\n      SELECT NOW();\n    END //\n    DELIMITER ;\n    ",
+      "context": "query = \"\"\"\n    DELIMITER //\n    CREATE PROCEDURE rewards.recalculate()\n    BEGIN\n      SELECT NOW();\n    END //\n    DELIMITER ;\n    \"\"\"",
+      "confidence": 0.9,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Assign",
+        "parse_success": false,
+        "parse_error": "Required keyword: 'expression' missing for <class 'sqlglot.expressions.core.Div'>. Line 2, Col: 16.\n  \n    DELIMITER /\u001b[4m/\u001b[0m\n    CREATE PROCEDURE rewards.recalculate()\n    BEGIN\n      SELECT NOW();\n    END //\n    DELIMITER ;",
+        "detected_functions": [],
+        "detected_tables": [],
+        "start_line": 13,
+        "end_line": 20,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 5,
+        "cst_node_type": "string_content"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 2,
+      "function_name": "search_customers",
+      "touchpoint_type": "sql_assignment",
+      "source_text": "SELECT * FROM customer WHERE first_name LIKE '%%'",
+      "context": "sql = \"SELECT * FROM customer WHERE first_name LIKE '%\" + term + \"%'\"",
+      "confidence": 0.9,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Assign",
+        "parse_success": true,
+        "parse_error": null,
+        "detected_functions": [],
+        "detected_tables": [
+          "customer"
+        ],
+        "start_line": 2,
+        "end_line": 2,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 25,
+        "cst_node_type": "string_content"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 7,
+      "function_name": "search_films",
+      "touchpoint_type": "sql_assignment",
+      "source_text": "SELECT * FROM film WHERE title LIKE '%{}%' LIMIT 20, 10",
+      "context": "query = \"SELECT * FROM film WHERE title LIKE '%{}%' LIMIT 20, 10\".format(title)",
+      "confidence": 0.9,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Assign",
+        "parse_success": true,
+        "parse_error": null,
+        "detected_functions": [],
+        "detected_tables": [
+          "film"
+        ],
+        "start_line": 7,
+        "end_line": 7,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 25,
+        "cst_node_type": "string_content"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 12,
+      "function_name": "search_orders",
+      "touchpoint_type": "sql_assignment",
+      "source_text": "SELECT * FROM `orders` WHERE status = '%s'",
+      "context": "stmt = \"SELECT * FROM `orders` WHERE status = '%s'\" % status",
+      "confidence": 0.9,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Assign",
+        "parse_success": true,
+        "parse_error": null,
+        "detected_functions": [],
+        "detected_tables": [
+          "orders"
+        ],
+        "start_line": 12,
+        "end_line": 12,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 25,
+        "cst_node_type": "string_content"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 17,
+      "function_name": "search_tags",
+      "touchpoint_type": "sql_assignment",
+      "source_text": "SELECT * FROM customer WHERE FIND_IN_SET(%s, customer.tags)",
+      "context": "query = \"SELECT * FROM customer WHERE FIND_IN_SET(%s, customer.tags)\"",
+      "confidence": 0.9,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Assign",
+        "parse_success": false,
+        "parse_error": "Required keyword: 'this' missing for <class 'sqlglot.expressions.core.Mod'>. Line 1, Col: 44.\n  SELECT * FROM customer WHERE FIND_IN_SET(%s\u001b[4m,\u001b[0m customer.tags)",
+        "detected_functions": [],
+        "detected_tables": [],
+        "start_line": 17,
+        "end_line": 17,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 25,
+        "cst_node_type": "string_content"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 22,
+      "function_name": "paged_films_with_total",
+      "touchpoint_type": "sql_assignment",
+      "source_text": "SELECT SQL_CALC_FOUND_ROWS * FROM film ORDER BY title LIMIT 10",
+      "context": "query = \"SELECT SQL_CALC_FOUND_ROWS * FROM film ORDER BY title LIMIT 10\"",
+      "confidence": 0.9,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Assign",
+        "parse_success": true,
+        "parse_error": null,
+        "detected_functions": [],
+        "detected_tables": [
+          "film"
+        ],
+        "start_line": 22,
+        "end_line": 22,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 25,
+        "cst_node_type": "string_content"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 27,
+      "function_name": "mixed_case_identifier",
+      "touchpoint_type": "sql_assignment",
+      "source_text": "SELECT \"CustomerProfile\" FROM customer",
+      "context": "query = 'SELECT \"CustomerProfile\" FROM customer'",
+      "confidence": 0.9,
+      "metadata": {
+        "parser_backend": "tree_sitter",
+        "parser_fallback_used": false,
+        "node_type": "Assign",
+        "parse_success": true,
+        "parse_error": null,
+        "detected_functions": [],
+        "detected_tables": [
+          "customer"
+        ],
+        "start_line": 27,
+        "end_line": 27,
+        "cst_extraction_enabled": true,
+        "cst_nodes_seen": 25,
+        "cst_node_type": "string_content"
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 2,
+      "function_name": "search_customers",
+      "touchpoint_type": "dynamic_sql",
+      "source_text": "\"SELECT * FROM customer WHERE first_name LIKE '%\" + term + \"%'\"",
+      "context": "\"SELECT * FROM customer WHERE first_name LIKE '%\" + term + \"%'\"",
+      "confidence": 0.8,
+      "metadata": {
+        "dynamic_reason": "string concatenated SQL",
+        "parser_backend": "ast",
+        "parser_fallback_used": false,
+        "node_type": "BinOp",
+        "start_line": 2,
+        "end_line": 2
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 7,
+      "function_name": "search_films",
+      "touchpoint_type": "dynamic_sql",
+      "source_text": "\"SELECT * FROM film WHERE title LIKE '%{}%' LIMIT 20, 10\".format(title)",
+      "context": "\"SELECT * FROM film WHERE title LIKE '%{}%' LIMIT 20, 10\".format(title)",
+      "confidence": 0.8,
+      "metadata": {
+        "dynamic_reason": ".format SQL",
+        "parser_backend": "ast",
+        "parser_fallback_used": false,
+        "node_type": "Call",
+        "start_line": 7,
+        "end_line": 7
+      }
+    },
+    {
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 12,
+      "function_name": "search_orders",
+      "touchpoint_type": "dynamic_sql",
+      "source_text": "\"SELECT * FROM `orders` WHERE status = '%s'\" % status",
+      "context": "\"SELECT * FROM `orders` WHERE status = '%s'\" % status",
+      "confidence": 0.8,
+      "metadata": {
+        "dynamic_reason": "percent-format SQL",
+        "parser_backend": "ast",
+        "parser_fallback_used": false,
+        "node_type": "BinOp",
+        "start_line": 12,
+        "end_line": 12
+      }
+    }
+  ],
+  "findings": [
+    {
+      "rule_id": "MYSQL_CONN_001",
+      "file_path": "data\\demo_sakila\\app\\config\\database.py",
+      "line_number": 3,
+      "function_name": null,
+      "category": "Connection URL",
+      "severity": "critical",
+      "risk_level": "WILL_BREAK",
+      "risk_score": 86,
+      "confidence": 0.93,
+      "pattern_text": "mysql+pymysql://***:***@localhost:3306/sakila",
+      "message": "MySQL connection URL: Connection URL",
+      "explanation": "The application is configured to connect through a MySQL driver URL, so it will not connect to PostgreSQL after cutover.",
+      "suggested_fix": "postgresql+psycopg2://user:password@host:5432/database",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "connection_url",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "connection_url",
+        "references": [
+          "https://docs.sqlalchemy.org/en/20/core/engines.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "critical",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested connection URL uses a PostgreSQL SQLAlchemy driver format."
+      }
+    },
+    {
+      "rule_id": "MYSQL_ORM_SQLA_002",
+      "file_path": "data\\demo_sakila\\app\\models\\order.py",
+      "line_number": 2,
+      "function_name": null,
+      "category": "ORM migration risk",
+      "severity": "high",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 53,
+      "confidence": 0.85,
+      "pattern_text": "from sqlalchemy.dialects.mysql import INTEGER, LONGBLOB, MEDIUMTEXT, TINYINT",
+      "message": "SQLAlchemy MySQL dialect import: ORM migration risk",
+      "explanation": "MySQL dialect-specific SQLAlchemy types can encode MySQL-only behavior and DDL.",
+      "suggested_fix": "Replace MySQL dialect imports with portable SQLAlchemy types or PostgreSQL dialect types.",
+      "validation_status": "NEEDS_REVIEW",
+      "touchpoint_type": "import_statement",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "import_statement",
+        "references": [
+          "https://docs.sqlalchemy.org/en/20/dialects/postgresql.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "high",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Manual migration review required for this fix type."
+      }
+    },
+    {
+      "rule_id": "MYSQL_ORM_SQLA_003",
+      "file_path": "data\\demo_sakila\\app\\models\\order.py",
+      "line_number": 2,
+      "function_name": null,
+      "category": "ORM migration risk",
+      "severity": "medium",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 49,
+      "confidence": 0.82,
+      "pattern_text": "from sqlalchemy.dialects.mysql import INTEGER, LONGBLOB, MEDIUMTEXT, TINYINT",
+      "message": "SQLAlchemy mysql.TINYINT usage: ORM migration risk",
+      "explanation": "SQLAlchemy MySQL TINYINT usage often encodes boolean or tiny integer assumptions that should be mapped to Boolean or SmallInteger.",
+      "suggested_fix": "Use sqlalchemy.Boolean or sqlalchemy.SmallInteger based on the domain semantics.",
+      "validation_status": "NEEDS_REVIEW",
+      "touchpoint_type": "import_statement",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "import_statement",
+        "references": [
+          "https://docs.sqlalchemy.org/en/20/core/type_basics.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "medium",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Manual migration review required for this fix type."
+      }
+    },
+    {
+      "rule_id": "MYSQL_ORM_SQLA_004",
+      "file_path": "data\\demo_sakila\\app\\models\\order.py",
+      "line_number": 2,
+      "function_name": null,
+      "category": "ORM migration risk",
+      "severity": "medium",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 49,
+      "confidence": 0.82,
+      "pattern_text": "from sqlalchemy.dialects.mysql import INTEGER, LONGBLOB, MEDIUMTEXT, TINYINT",
+      "message": "SQLAlchemy MySQL large text/blob types: ORM migration risk",
+      "explanation": "MySQL MEDIUMTEXT and LONGBLOB are dialect-specific SQLAlchemy types; PostgreSQL generally uses Text and LargeBinary/bytea.",
+      "suggested_fix": "Use sqlalchemy.Text or sqlalchemy.LargeBinary for PostgreSQL-compatible models.",
+      "validation_status": "NEEDS_REVIEW",
+      "touchpoint_type": "import_statement",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "import_statement",
+        "references": [
+          "https://docs.sqlalchemy.org/en/20/dialects/postgresql.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "medium",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Manual migration review required for this fix type."
+      }
+    },
+    {
+      "rule_id": "MYSQL_TABLE_001",
+      "file_path": "data\\demo_sakila\\app\\models\\order.py",
+      "line_number": 12,
+      "function_name": null,
+      "category": "MySQL table option",
+      "severity": "medium",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 38,
+      "confidence": 0.85,
+      "pattern_text": "mysql_charset=utf8mb4",
+      "message": "MySQL charset table option: MySQL table option",
+      "explanation": "mysql_charset is a MySQL-only SQLAlchemy table option and is ignored or invalid for PostgreSQL DDL.",
+      "suggested_fix": "Remove mysql_charset and rely on the PostgreSQL database encoding.",
+      "validation_status": "NEEDS_REVIEW",
+      "touchpoint_type": "table_option",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "table_option",
+        "references": [
+          "https://docs.sqlalchemy.org/en/20/core/metadata.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "medium",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Manual migration review required for this fix type."
+      }
+    },
+    {
+      "rule_id": "MYSQL_TABLE_002",
+      "file_path": "data\\demo_sakila\\app\\models\\order.py",
+      "line_number": 13,
+      "function_name": null,
+      "category": "MySQL table option",
+      "severity": "medium",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 38,
+      "confidence": 0.85,
+      "pattern_text": "mysql_engine=InnoDB",
+      "message": "MySQL engine table option: MySQL table option",
+      "explanation": "mysql_engine is specific to MySQL storage engines and has no PostgreSQL equivalent.",
+      "suggested_fix": "Remove mysql_engine from SQLAlchemy table options.",
+      "validation_status": "NEEDS_REVIEW",
+      "touchpoint_type": "table_option",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "table_option",
+        "references": [
+          "https://docs.sqlalchemy.org/en/20/core/metadata.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "medium",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Manual migration review required for this fix type."
+      }
+    },
+    {
+      "rule_id": "MYSQL_AGG_001",
+      "file_path": "data\\demo_sakila\\app\\models\\order.py",
+      "line_number": 18,
+      "function_name": "order_status_rollup",
+      "category": "Unsupported function",
+      "severity": "critical",
+      "risk_level": "WILL_BREAK",
+      "risk_score": 77,
+      "confidence": 0.9,
+      "pattern_text": "func.group_concat(orders.c.status)",
+      "message": "MySQL GROUP_CONCAT aggregate: Unsupported function",
+      "explanation": "GROUP_CONCAT is MySQL-specific. PostgreSQL uses string_agg for string aggregation.",
+      "suggested_fix": "string_agg(actor.name, ',')",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "orm_call",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "contains",
+        "references": [
+          "https://www.postgresql.org/docs/current/functions-aggregate.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [
+          "GROUP_CONCAT"
+        ],
+        "source_dialect": null,
+        "risk_band": "critical",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_ORM_SQLA_001",
+      "file_path": "data\\demo_sakila\\app\\models\\order.py",
+      "line_number": 18,
+      "function_name": "order_status_rollup",
+      "category": "ORM migration risk",
+      "severity": "critical",
+      "risk_level": "WILL_BREAK",
+      "risk_score": 77,
+      "confidence": 0.9,
+      "pattern_text": "func.group_concat(orders.c.status)",
+      "message": "SQLAlchemy func.group_concat: ORM migration risk",
+      "explanation": "SQLAlchemy will emit MySQL GROUP_CONCAT from func.group_concat; PostgreSQL expects string_agg.",
+      "suggested_fix": "func.string_agg(Order.status, ',')",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "orm_call",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "orm_call",
+        "references": [
+          "https://docs.sqlalchemy.org/en/20/core/functions.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [
+          "GROUP_CONCAT"
+        ],
+        "source_dialect": null,
+        "risk_band": "critical",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_AGG_001",
+      "file_path": "data\\demo_sakila\\app\\reports\\sales.py",
+      "line_number": 5,
+      "function_name": "actor_rollup",
+      "category": "Unsupported function",
+      "severity": "critical",
+      "risk_level": "WILL_BREAK",
+      "risk_score": 77,
+      "confidence": 0.9,
+      "pattern_text": "SELECT c.customer_id, GROUP_CONCAT(a.name ORDER BY a.name SEPARATOR ',') AS actors\n        FROM customer c\n        JOIN rental r ON r.customer_id = c.customer_id\n        JOIN inventory i ON i.inventory_id = r.inventory_id\n        JOIN film_actor fa ON fa.film_id = i.film_id\n        JOIN actor a ON a.actor_id = fa.actor_id\n        GROUP BY c.customer_id",
+      "message": "MySQL GROUP_CONCAT aggregate: Unsupported function",
+      "explanation": "GROUP_CONCAT is MySQL-specific. PostgreSQL uses string_agg for string aggregation.",
+      "suggested_fix": "string_agg(actor.name, ',')",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "sqlalchemy_text",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "contains",
+        "references": [
+          "https://www.postgresql.org/docs/current/functions-aggregate.html"
+        ],
+        "detected_tables": [
+          "actor",
+          "customer",
+          "film_actor",
+          "inventory",
+          "rental"
+        ],
+        "detected_functions": [
+          "GROUPCONCAT"
+        ],
+        "source_dialect": null,
+        "risk_band": "critical",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_PROC_001",
+      "file_path": "data\\demo_sakila\\app\\reports\\sales.py",
+      "line_number": 20,
+      "function_name": "call_rewards",
+      "category": "Stored procedure risk",
+      "severity": "high",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 57,
+      "confidence": 0.81,
+      "pattern_text": "CALL rewards.calculate_tier(%s)",
+      "message": "MySQL stored procedure call: Stored procedure risk",
+      "explanation": "Stored procedure calls often rely on MySQL procedure syntax, transaction behavior, and routine bodies that need PL/pgSQL review.",
+      "suggested_fix": "Review and rewrite rewards.calculate_tier in PL/pgSQL, then call it with PostgreSQL function or procedure syntax.",
+      "validation_status": "NEEDS_REVIEW",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "regex",
+        "references": [
+          "https://www.postgresql.org/docs/current/plpgsql.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "high",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Manual migration review required for this fix type."
+      }
+    },
+    {
+      "rule_id": "MYSQL_FUNC_004",
+      "file_path": "data\\demo_sakila\\app\\reports\\sales.py",
+      "line_number": 25,
+      "function_name": "payment_export",
+      "category": "Date/time behavior risk",
+      "severity": "high",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 55,
+      "confidence": 0.83,
+      "pattern_text": "SELECT DATE_FORMAT(payment.payment_date, '%Y-%m-%d') AS paid_on,\n           NOW() AS exported_at,\n           SYSDATE() AS mysql_clock\n    FROM payment",
+      "message": "MySQL DATE_FORMAT function: Date/time behavior risk",
+      "explanation": "DATE_FORMAT uses MySQL format tokens. PostgreSQL uses to_char with different formatting tokens.",
+      "suggested_fix": "to_char(payment.payment_date, 'YYYY-MM-DD')",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "contains",
+        "references": [
+          "https://www.postgresql.org/docs/current/functions-formatting.html"
+        ],
+        "detected_tables": [
+          "payment"
+        ],
+        "detected_functions": [
+          "NOW",
+          "SYSDATE",
+          "TIMETOSTR",
+          "TSORDSTOTIMESTAMP"
+        ],
+        "source_dialect": null,
+        "risk_band": "high",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_TIME_002",
+      "file_path": "data\\demo_sakila\\app\\reports\\sales.py",
+      "line_number": 25,
+      "function_name": "payment_export",
+      "category": "Date/time behavior risk",
+      "severity": "medium",
+      "risk_level": "REVIEW_REQUIRED",
+      "risk_score": 32,
+      "confidence": 0.77,
+      "pattern_text": "SELECT DATE_FORMAT(payment.payment_date, '%Y-%m-%d') AS paid_on,\n           NOW() AS exported_at,\n           SYSDATE() AS mysql_clock\n    FROM payment",
+      "message": "MySQL NOW and SYSDATE behavior: Date/time behavior risk",
+      "explanation": "MySQL NOW and SYSDATE can differ in evaluation timing and timezone assumptions; PostgreSQL timestamp functions should be reviewed.",
+      "suggested_fix": "CURRENT_TIMESTAMP",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "regex",
+        "references": [
+          "https://www.postgresql.org/docs/current/functions-datetime.html"
+        ],
+        "detected_tables": [
+          "payment"
+        ],
+        "detected_functions": [
+          "NOW",
+          "SYSDATE",
+          "TIMETOSTR",
+          "TSORDSTOTIMESTAMP"
+        ],
+        "source_dialect": null,
+        "risk_band": "medium",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_JSON_001",
+      "file_path": "data\\demo_sakila\\app\\routes\\customer.py",
+      "line_number": 2,
+      "function_name": "list_customers",
+      "category": "JSON function mismatch",
+      "severity": "critical",
+      "risk_level": "WILL_BREAK",
+      "risk_score": 82,
+      "confidence": 0.85,
+      "pattern_text": "SELECT customer_id, first_name, JSON_EXTRACT(customer.profile, '$.city') AS city\n    FROM customer\n    WHERE JSON_EXTRACT(customer.profile, '$.city') = %s\n    ORDER BY customer_id\n    LIMIT 20, 10",
+      "message": "MySQL JSON_EXTRACT usage: JSON function mismatch",
+      "explanation": "MySQL JSON_EXTRACT returns JSON values and uses path syntax that does not directly map to PostgreSQL JSONB operators.",
+      "suggested_fix": "customer.profile ->> 'city'",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "contains",
+        "references": [
+          "https://www.postgresql.org/docs/current/functions-json.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "critical",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_LIMIT_001",
+      "file_path": "data\\demo_sakila\\app\\routes\\customer.py",
+      "line_number": 2,
+      "function_name": "list_customers",
+      "category": "Pagination syntax issue",
+      "severity": "critical",
+      "risk_level": "WILL_BREAK",
+      "risk_score": 81,
+      "confidence": 0.85,
+      "pattern_text": "SELECT customer_id, first_name, JSON_EXTRACT(customer.profile, '$.city') AS city\n    FROM customer\n    WHERE JSON_EXTRACT(customer.profile, '$.city') = %s\n    ORDER BY customer_id\n    LIMIT 20, 10",
+      "message": "MySQL LIMIT offset,count syntax: Pagination syntax issue",
+      "explanation": "MySQL accepts LIMIT offset,count, while PostgreSQL expects LIMIT count OFFSET offset.",
+      "suggested_fix": "SELECT * FROM customer LIMIT 10 OFFSET 20",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "regex",
+        "references": [
+          "https://www.postgresql.org/docs/current/queries-limit.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "critical",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_IDENT_001",
+      "file_path": "data\\demo_sakila\\app\\routes\\customer.py",
+      "line_number": 13,
+      "function_name": "load_order",
+      "category": "Identifier quoting issue",
+      "severity": "high",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 61,
+      "confidence": 0.81,
+      "pattern_text": "SELECT * FROM `orders` WHERE order_id = {expr}",
+      "message": "MySQL backtick identifiers: Identifier quoting issue",
+      "explanation": "Backtick-quoted identifiers are MySQL-specific and fail in PostgreSQL unless rewritten.",
+      "suggested_fix": "\"orders\"",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "regex",
+        "references": [
+          "https://www.postgresql.org/docs/current/sql-syntax-lexical.html"
+        ],
+        "detected_tables": [
+          "orders"
+        ],
+        "detected_functions": [
+          "STRUCT"
+        ],
+        "source_dialect": null,
+        "risk_band": "high",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_DATE_001",
+      "file_path": "data\\demo_sakila\\app\\routes\\customer.py",
+      "line_number": 18,
+      "function_name": "inactive_customers",
+      "category": "Date/time behavior risk",
+      "severity": "critical",
+      "risk_level": "WILL_BREAK",
+      "risk_score": 67,
+      "confidence": 0.85,
+      "pattern_text": "SELECT * FROM customer WHERE created_at = '0000-00-00'",
+      "message": "MySQL zero date literal: Date/time behavior risk",
+      "explanation": "MySQL can store zero dates in permissive modes, but PostgreSQL rejects invalid date literals.",
+      "suggested_fix": "NULL",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "contains",
+        "references": [
+          "https://www.postgresql.org/docs/current/datatype-datetime.html"
+        ],
+        "detected_tables": [
+          "customer"
+        ],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "critical",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_JSON_002",
+      "file_path": "data\\demo_sakila\\app\\routes\\customer.py",
+      "line_number": 23,
+      "function_name": "profile_filters",
+      "category": "JSON function mismatch",
+      "severity": "high",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 61,
+      "confidence": 0.83,
+      "pattern_text": "SELECT JSON_UNQUOTE(JSON_OBJECT('city', 'Pune')) AS city_text\n    FROM customer\n    WHERE JSON_CONTAINS(customer.profile, JSON_OBJECT('city', 'Pune'))",
+      "message": "MySQL JSON_UNQUOTE usage: JSON function mismatch",
+      "explanation": "JSON_UNQUOTE is MySQL-specific JSON text extraction behavior; PostgreSQL usually uses ->> or",
+      "suggested_fix": "customer.profile ->> 'city'",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "contains",
+        "references": [
+          "https://www.postgresql.org/docs/current/functions-json.html"
+        ],
+        "detected_tables": [
+          "customer"
+        ],
+        "detected_functions": [
+          "JSONOBJECT",
+          "JSON_CONTAINS",
+          "JSON_UNQUOTE"
+        ],
+        "source_dialect": null,
+        "risk_band": "high",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_JSON_003",
+      "file_path": "data\\demo_sakila\\app\\routes\\customer.py",
+      "line_number": 23,
+      "function_name": "profile_filters",
+      "category": "JSON function mismatch",
+      "severity": "high",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 62,
+      "confidence": 0.83,
+      "pattern_text": "SELECT JSON_UNQUOTE(JSON_OBJECT('city', 'Pune')) AS city_text\n    FROM customer\n    WHERE JSON_CONTAINS(customer.profile, JSON_OBJECT('city', 'Pune'))",
+      "message": "MySQL JSON_CONTAINS usage: JSON function mismatch",
+      "explanation": "JSON_CONTAINS is MySQL-specific; PostgreSQL JSONB containment uses the @> operator with jsonb values.",
+      "suggested_fix": "customer.profile @> '{\"city\":\"Pune\"}'::jsonb",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "contains",
+        "references": [
+          "https://www.postgresql.org/docs/current/functions-json.html"
+        ],
+        "detected_tables": [
+          "customer"
+        ],
+        "detected_functions": [
+          "JSONOBJECT",
+          "JSON_CONTAINS",
+          "JSON_UNQUOTE"
+        ],
+        "source_dialect": null,
+        "risk_band": "high",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_FUNC_001",
+      "file_path": "data\\demo_sakila\\app\\routes\\customer.py",
+      "line_number": 32,
+      "function_name": "customer_name_fallback",
+      "category": "Unsupported function",
+      "severity": "high",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 60,
+      "confidence": 0.85,
+      "pattern_text": "SELECT IFNULL(customer.email, 'unknown') AS email,\n           CONCAT_WS(' ', customer.first_name, customer.last_name) AS full_name\n    FROM customer",
+      "message": "MySQL IFNULL function: Unsupported function",
+      "explanation": "IFNULL is MySQL-specific. PostgreSQL supports the standard COALESCE expression for null fallback behavior.",
+      "suggested_fix": "COALESCE(customer.email, 'unknown')",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "contains",
+        "references": [
+          "https://www.postgresql.org/docs/current/functions-conditional.html"
+        ],
+        "detected_tables": [
+          "customer"
+        ],
+        "detected_functions": [
+          "COALESCE",
+          "CONCATWS"
+        ],
+        "source_dialect": null,
+        "risk_band": "high",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_FUNC_002",
+      "file_path": "data\\demo_sakila\\app\\routes\\customer.py",
+      "line_number": 32,
+      "function_name": "customer_name_fallback",
+      "category": "Unsupported function",
+      "severity": "medium",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 40,
+      "confidence": 0.77,
+      "pattern_text": "SELECT IFNULL(customer.email, 'unknown') AS email,\n           CONCAT_WS(' ', customer.first_name, customer.last_name) AS full_name\n    FROM customer",
+      "message": "MySQL CONCAT_WS function: Unsupported function",
+      "explanation": "CONCAT_WS exists in PostgreSQL, but separator, null handling, and type coercion should be reviewed during migration.",
+      "suggested_fix": "concat_ws(' ', customer.first_name, customer.last_name)",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "contains",
+        "references": [
+          "https://www.postgresql.org/docs/current/functions-string.html"
+        ],
+        "detected_tables": [
+          "customer"
+        ],
+        "detected_functions": [
+          "COALESCE",
+          "CONCATWS"
+        ],
+        "source_dialect": null,
+        "risk_band": "medium",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "DYNAMIC_SQL_001",
+      "file_path": "data\\demo_sakila\\app\\routes\\customer.py",
+      "line_number": 13,
+      "function_name": "load_order",
+      "category": "Dynamic SQL risk",
+      "severity": "high",
+      "risk_level": "REVIEW_REQUIRED",
+      "risk_score": 37,
+      "confidence": 0.64,
+      "pattern_text": "f\"SELECT * FROM `orders` WHERE order_id = {order_id}\"",
+      "message": "Dynamic SQL construction: Dynamic SQL risk",
+      "explanation": "Dynamic SQL assembled at runtime can hide dialect-specific syntax and increases migration review risk.",
+      "suggested_fix": "Use parameterized SQL and add migration tests for the generated query.",
+      "validation_status": "NEEDS_REVIEW",
+      "touchpoint_type": "dynamic_sql",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "dynamic_sql",
+        "references": [
+          "https://owasp.org/www-community/attacks/SQL_Injection"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "medium",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Manual migration review required for this fix type."
+      }
+    },
+    {
+      "rule_id": "MYSQL_IDENT_001",
+      "file_path": "data\\demo_sakila\\app\\routes\\customer.py",
+      "line_number": 13,
+      "function_name": "load_order",
+      "category": "Identifier quoting issue",
+      "severity": "high",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 55,
+      "confidence": 0.72,
+      "pattern_text": "f\"SELECT * FROM `orders` WHERE order_id = {order_id}\"",
+      "message": "MySQL backtick identifiers: Identifier quoting issue",
+      "explanation": "Backtick-quoted identifiers are MySQL-specific and fail in PostgreSQL unless rewritten.",
+      "suggested_fix": "\"orders\"",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "dynamic_sql",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "regex",
+        "references": [
+          "https://www.postgresql.org/docs/current/sql-syntax-lexical.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "high",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_TYPE_001",
+      "file_path": "data\\demo_sakila\\app\\services\\schema_checks.py",
+      "line_number": 2,
+      "function_name": "mysql_type_migration_notes",
+      "category": "Data type mismatch",
+      "severity": "high",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 56,
+      "confidence": 0.81,
+      "pattern_text": "CREATE TABLE migration_probe (\n      active TINYINT(1) NOT NULL DEFAULT 1,\n      status ENUM('new','paid','shipped','cancelled') NOT NULL,\n      customer_id INT UNSIGNED NOT NULL\n    )",
+      "message": "MySQL TINYINT boolean mapping: Data type mismatch",
+      "explanation": "MySQL TINYINT(1) is often used as a boolean convention, while PostgreSQL has a native boolean type.",
+      "suggested_fix": "active boolean NOT NULL DEFAULT true",
+      "validation_status": "NEEDS_REVIEW",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "regex",
+        "references": [
+          "https://www.postgresql.org/docs/current/datatype-boolean.html"
+        ],
+        "detected_tables": [
+          "migration_probe"
+        ],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "high",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Manual migration review required for this fix type."
+      }
+    },
+    {
+      "rule_id": "MYSQL_TYPE_002",
+      "file_path": "data\\demo_sakila\\app\\services\\schema_checks.py",
+      "line_number": 2,
+      "function_name": "mysql_type_migration_notes",
+      "category": "Data type mismatch",
+      "severity": "high",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 58,
+      "confidence": 0.81,
+      "pattern_text": "CREATE TABLE migration_probe (\n      active TINYINT(1) NOT NULL DEFAULT 1,\n      status ENUM('new','paid','shipped','cancelled') NOT NULL,\n      customer_id INT UNSIGNED NOT NULL\n    )",
+      "message": "MySQL ENUM mapping: Data type mismatch",
+      "explanation": "MySQL inline ENUM definitions need an explicit PostgreSQL enum type, check constraint, or lookup table migration decision.",
+      "suggested_fix": "CREATE TYPE order_status AS ENUM ('new', 'paid', 'shipped', 'cancelled')",
+      "validation_status": "NEEDS_REVIEW",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "regex",
+        "references": [
+          "https://www.postgresql.org/docs/current/datatype-enum.html"
+        ],
+        "detected_tables": [
+          "migration_probe"
+        ],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "high",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Manual migration review required for this fix type."
+      }
+    },
+    {
+      "rule_id": "MYSQL_TYPE_003",
+      "file_path": "data\\demo_sakila\\app\\services\\schema_checks.py",
+      "line_number": 2,
+      "function_name": "mysql_type_migration_notes",
+      "category": "Data type mismatch",
+      "severity": "high",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 57,
+      "confidence": 0.81,
+      "pattern_text": "CREATE TABLE migration_probe (\n      active TINYINT(1) NOT NULL DEFAULT 1,\n      status ENUM('new','paid','shipped','cancelled') NOT NULL,\n      customer_id INT UNSIGNED NOT NULL\n    )",
+      "message": "MySQL UNSIGNED integer usage: Data type mismatch",
+      "explanation": "PostgreSQL does not support unsigned integer types; range checks or wider integer types are usually required.",
+      "suggested_fix": "customer_id bigint CHECK (customer_id >= 0)",
+      "validation_status": "NEEDS_REVIEW",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "regex",
+        "references": [
+          "https://www.postgresql.org/docs/current/datatype-numeric.html"
+        ],
+        "detected_tables": [
+          "migration_probe"
+        ],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "high",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Manual migration review required for this fix type."
+      }
+    },
+    {
+      "rule_id": "MYSQL_PROC_002",
+      "file_path": "data\\demo_sakila\\app\\services\\schema_checks.py",
+      "line_number": 13,
+      "function_name": "procedure_body_example",
+      "category": "Stored procedure risk",
+      "severity": "high",
+      "risk_level": "REVIEW_REQUIRED",
+      "risk_score": 64,
+      "confidence": 0.81,
+      "pattern_text": "DELIMITER //\n    CREATE PROCEDURE rewards.recalculate()\n    BEGIN\n      SELECT NOW();\n    END //\n    DELIMITER ;",
+      "message": "MySQL procedure body migration: Stored procedure risk",
+      "explanation": "MySQL procedure bodies use syntax, delimiters, variables, and control flow that require explicit PL/pgSQL migration review.",
+      "suggested_fix": "Rewrite the procedure body as PL/pgSQL and validate behavior with migration tests.",
+      "validation_status": "NEEDS_REVIEW",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "regex",
+        "references": [
+          "https://www.postgresql.org/docs/current/plpgsql.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "high",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Manual migration review required for this fix type."
+      }
+    },
+    {
+      "rule_id": "MYSQL_TIME_002",
+      "file_path": "data\\demo_sakila\\app\\services\\schema_checks.py",
+      "line_number": 13,
+      "function_name": "procedure_body_example",
+      "category": "Date/time behavior risk",
+      "severity": "medium",
+      "risk_level": "REVIEW_REQUIRED",
+      "risk_score": 38,
+      "confidence": 0.77,
+      "pattern_text": "DELIMITER //\n    CREATE PROCEDURE rewards.recalculate()\n    BEGIN\n      SELECT NOW();\n    END //\n    DELIMITER ;",
+      "message": "MySQL NOW and SYSDATE behavior: Date/time behavior risk",
+      "explanation": "MySQL NOW and SYSDATE can differ in evaluation timing and timezone assumptions; PostgreSQL timestamp functions should be reviewed.",
+      "suggested_fix": "CURRENT_TIMESTAMP",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "regex",
+        "references": [
+          "https://www.postgresql.org/docs/current/functions-datetime.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "medium",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_LIMIT_001",
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 7,
+      "function_name": "search_films",
+      "category": "Pagination syntax issue",
+      "severity": "critical",
+      "risk_level": "WILL_BREAK",
+      "risk_score": 81,
+      "confidence": 0.85,
+      "pattern_text": "SELECT * FROM film WHERE title LIKE '%{}%' LIMIT 20, 10",
+      "message": "MySQL LIMIT offset,count syntax: Pagination syntax issue",
+      "explanation": "MySQL accepts LIMIT offset,count, while PostgreSQL expects LIMIT count OFFSET offset.",
+      "suggested_fix": "SELECT * FROM customer LIMIT 10 OFFSET 20",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "regex",
+        "references": [
+          "https://www.postgresql.org/docs/current/queries-limit.html"
+        ],
+        "detected_tables": [
+          "film"
+        ],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "critical",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_IDENT_001",
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 12,
+      "function_name": "search_orders",
+      "category": "Identifier quoting issue",
+      "severity": "high",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 61,
+      "confidence": 0.81,
+      "pattern_text": "SELECT * FROM `orders` WHERE status = '%s'",
+      "message": "MySQL backtick identifiers: Identifier quoting issue",
+      "explanation": "Backtick-quoted identifiers are MySQL-specific and fail in PostgreSQL unless rewritten.",
+      "suggested_fix": "\"orders\"",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "regex",
+        "references": [
+          "https://www.postgresql.org/docs/current/sql-syntax-lexical.html"
+        ],
+        "detected_tables": [
+          "orders"
+        ],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "high",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_FUNC_003",
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 17,
+      "function_name": "search_tags",
+      "category": "Unsupported function",
+      "severity": "critical",
+      "risk_level": "WILL_BREAK",
+      "risk_score": 71,
+      "confidence": 0.85,
+      "pattern_text": "SELECT * FROM customer WHERE FIND_IN_SET(%s, customer.tags)",
+      "message": "MySQL FIND_IN_SET function: Unsupported function",
+      "explanation": "FIND_IN_SET is MySQL-specific and usually indicates comma-separated values that need array, join table, or string_to_array handling in PostgreSQL.",
+      "suggested_fix": "'vip' = ANY(string_to_array(customer.tags, ','))",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "contains",
+        "references": [
+          "https://www.postgresql.org/docs/current/functions-array.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "critical",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_PAGINATION_002",
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 22,
+      "function_name": "paged_films_with_total",
+      "category": "Pagination syntax issue",
+      "severity": "critical",
+      "risk_level": "WILL_BREAK",
+      "risk_score": 66,
+      "confidence": 0.85,
+      "pattern_text": "SELECT SQL_CALC_FOUND_ROWS * FROM film ORDER BY title LIMIT 10",
+      "message": "MySQL SQL_CALC_FOUND_ROWS: Pagination syntax issue",
+      "explanation": "SQL_CALC_FOUND_ROWS is MySQL-specific and removed from modern MySQL guidance; PostgreSQL needs a separate count query or window count.",
+      "suggested_fix": "COUNT(*) OVER () AS total_count",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "contains",
+        "references": [
+          "https://www.postgresql.org/docs/current/tutorial-window.html"
+        ],
+        "detected_tables": [
+          "film"
+        ],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "critical",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "MYSQL_CASE_001",
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 27,
+      "function_name": "mixed_case_identifier",
+      "category": "Case sensitivity",
+      "severity": "medium",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 38,
+      "confidence": 0.77,
+      "pattern_text": "SELECT \"CustomerProfile\" FROM customer",
+      "message": "Mixed-case quoted identifier: Case sensitivity",
+      "explanation": "Quoted mixed-case identifiers remain case-sensitive in PostgreSQL and often break code expecting case-insensitive lookup.",
+      "suggested_fix": "Use unquoted lowercase identifiers such as customer_profile.",
+      "validation_status": "NEEDS_REVIEW",
+      "touchpoint_type": "sql_assignment",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "regex",
+        "references": [
+          "https://www.postgresql.org/docs/current/sql-syntax-lexical.html"
+        ],
+        "detected_tables": [
+          "customer"
+        ],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "medium",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Known fix template needs review outside SQL fragment parsing."
+      }
+    },
+    {
+      "rule_id": "DYNAMIC_SQL_001",
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 2,
+      "function_name": "search_customers",
+      "category": "Dynamic SQL risk",
+      "severity": "medium",
+      "risk_level": "REVIEW_REQUIRED",
+      "risk_score": 37,
+      "confidence": 0.64,
+      "pattern_text": "\"SELECT * FROM customer WHERE first_name LIKE '%\" + term + \"%'\"",
+      "message": "Dynamic SQL construction: Dynamic SQL risk",
+      "explanation": "Dynamic SQL assembled at runtime can hide dialect-specific syntax and increases migration review risk.",
+      "suggested_fix": "Use parameterized SQL and add migration tests for the generated query.",
+      "validation_status": "NEEDS_REVIEW",
+      "touchpoint_type": "dynamic_sql",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "dynamic_sql",
+        "references": [
+          "https://owasp.org/www-community/attacks/SQL_Injection"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "medium",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Manual migration review required for this fix type."
+      }
+    },
+    {
+      "rule_id": "DYNAMIC_SQL_001",
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 7,
+      "function_name": "search_films",
+      "category": "Dynamic SQL risk",
+      "severity": "high",
+      "risk_level": "REVIEW_REQUIRED",
+      "risk_score": 37,
+      "confidence": 0.64,
+      "pattern_text": "\"SELECT * FROM film WHERE title LIKE '%{}%' LIMIT 20, 10\".format(title)",
+      "message": "Dynamic SQL construction: Dynamic SQL risk",
+      "explanation": "Dynamic SQL assembled at runtime can hide dialect-specific syntax and increases migration review risk.",
+      "suggested_fix": "Use parameterized SQL and add migration tests for the generated query.",
+      "validation_status": "NEEDS_REVIEW",
+      "touchpoint_type": "dynamic_sql",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "dynamic_sql",
+        "references": [
+          "https://owasp.org/www-community/attacks/SQL_Injection"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "medium",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Manual migration review required for this fix type."
+      }
+    },
+    {
+      "rule_id": "MYSQL_LIMIT_001",
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 7,
+      "function_name": "search_films",
+      "category": "Pagination syntax issue",
+      "severity": "critical",
+      "risk_level": "WILL_BREAK",
+      "risk_score": 73,
+      "confidence": 0.76,
+      "pattern_text": "\"SELECT * FROM film WHERE title LIKE '%{}%' LIMIT 20, 10\".format(title)",
+      "message": "MySQL LIMIT offset,count syntax: Pagination syntax issue",
+      "explanation": "MySQL accepts LIMIT offset,count, while PostgreSQL expects LIMIT count OFFSET offset.",
+      "suggested_fix": "SELECT * FROM customer LIMIT 10 OFFSET 20",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "dynamic_sql",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "regex",
+        "references": [
+          "https://www.postgresql.org/docs/current/queries-limit.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "critical",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    },
+    {
+      "rule_id": "DYNAMIC_SQL_001",
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 12,
+      "function_name": "search_orders",
+      "category": "Dynamic SQL risk",
+      "severity": "high",
+      "risk_level": "REVIEW_REQUIRED",
+      "risk_score": 37,
+      "confidence": 0.64,
+      "pattern_text": "\"SELECT * FROM `orders` WHERE status = '%s'\" % status",
+      "message": "Dynamic SQL construction: Dynamic SQL risk",
+      "explanation": "Dynamic SQL assembled at runtime can hide dialect-specific syntax and increases migration review risk.",
+      "suggested_fix": "Use parameterized SQL and add migration tests for the generated query.",
+      "validation_status": "NEEDS_REVIEW",
+      "touchpoint_type": "dynamic_sql",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "dynamic_sql",
+        "references": [
+          "https://owasp.org/www-community/attacks/SQL_Injection"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "medium",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Manual migration review required for this fix type."
+      }
+    },
+    {
+      "rule_id": "MYSQL_IDENT_001",
+      "file_path": "data\\demo_sakila\\app\\services\\search.py",
+      "line_number": 12,
+      "function_name": "search_orders",
+      "category": "Identifier quoting issue",
+      "severity": "high",
+      "risk_level": "MIGHT_BREAK",
+      "risk_score": 55,
+      "confidence": 0.72,
+      "pattern_text": "\"SELECT * FROM `orders` WHERE status = '%s'\" % status",
+      "message": "MySQL backtick identifiers: Identifier quoting issue",
+      "explanation": "Backtick-quoted identifiers are MySQL-specific and fail in PostgreSQL unless rewritten.",
+      "suggested_fix": "\"orders\"",
+      "validation_status": "VALIDATED",
+      "touchpoint_type": "dynamic_sql",
+      "touched_tables": [],
+      "touched_columns": [],
+      "touched_routines": [],
+      "schema_mapping_confidence": 0.0,
+      "metadata": {
+        "match_type": "regex",
+        "references": [
+          "https://www.postgresql.org/docs/current/sql-syntax-lexical.html"
+        ],
+        "detected_tables": [],
+        "detected_functions": [],
+        "source_dialect": null,
+        "risk_band": "high",
+        "llm_enabled": false,
+        "llm_model": null,
+        "llm_fallback_used": true,
+        "validation_mode": "sqlglot",
+        "validation_message": "Suggested fix parses as PostgreSQL SQL."
+      }
+    }
+  ],
+  "readiness": {
+    "score": 15.4,
+    "status": "Not ready for cutover",
+    "total_findings": 37,
+    "severity_counts": {
+      "critical": 11,
+      "high": 17,
+      "medium": 9,
+      "low": 0
+    },
+    "dynamic_sql_findings": 4,
+    "stored_proc_findings": 1,
+    "validated_fixes_ratio": 0.59
+  },
+  "graph_nodes": [
+    {
+      "id": "file:data\\demo_sakila\\app\\config\\database.py",
+      "label": "database.py",
+      "type": "file",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\config\\database.py:<module>",
+      "label": "<module>",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\config\\database.py:3:98741b52",
+      "label": "line 3",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "file:data\\demo_sakila\\app\\models\\order.py",
+      "label": "order.py",
+      "type": "file",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\models\\order.py:<module>",
+      "label": "<module>",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\models\\order.py:2:5a939b07",
+      "label": "line 2",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\models\\order.py:12:3e14c431",
+      "label": "line 12",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\models\\order.py:13:9f5fdee6",
+      "label": "line 13",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\models\\order.py:order_status_rollup",
+      "label": "order_status_rollup",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\models\\order.py:18:02a2343e",
+      "label": "line 18",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "file:data\\demo_sakila\\app\\reports\\sales.py",
+      "label": "sales.py",
+      "type": "file",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\reports\\sales.py:actor_rollup",
+      "label": "actor_rollup",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\reports\\sales.py:5:1596b110",
+      "label": "line 5",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "table:actor",
+      "label": "actor",
+      "type": "table",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "table:customer",
+      "label": "customer",
+      "type": "table",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "table:film_actor",
+      "label": "film_actor",
+      "type": "table",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "table:inventory",
+      "label": "inventory",
+      "type": "table",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "table:rental",
+      "label": "rental",
+      "type": "table",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\reports\\sales.py:call_rewards",
+      "label": "call_rewards",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\reports\\sales.py:20:98e99a5d",
+      "label": "line 20",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\reports\\sales.py:payment_export",
+      "label": "payment_export",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\reports\\sales.py:25:2c30b5d7",
+      "label": "line 25",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "table:payment",
+      "label": "payment",
+      "type": "table",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "file:data\\demo_sakila\\app\\routes\\customer.py",
+      "label": "customer.py",
+      "type": "file",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\routes\\customer.py:list_customers",
+      "label": "list_customers",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\routes\\customer.py:2:7f08dd31",
+      "label": "line 2",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\routes\\customer.py:load_order",
+      "label": "load_order",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\routes\\customer.py:13:c2665dc5",
+      "label": "line 13",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "table:orders",
+      "label": "orders",
+      "type": "table",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\routes\\customer.py:inactive_customers",
+      "label": "inactive_customers",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\routes\\customer.py:18:b55b6c30",
+      "label": "line 18",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\routes\\customer.py:profile_filters",
+      "label": "profile_filters",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\routes\\customer.py:23:6c009a48",
+      "label": "line 23",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\routes\\customer.py:customer_name_fallback",
+      "label": "customer_name_fallback",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\routes\\customer.py:32:e3d61956",
+      "label": "line 32",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\routes\\customer.py:13:21055d96",
+      "label": "line 13",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "file:data\\demo_sakila\\app\\services\\schema_checks.py",
+      "label": "schema_checks.py",
+      "type": "file",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\services\\schema_checks.py:mysql_type_migration_notes",
+      "label": "mysql_type_migration_notes",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\services\\schema_checks.py:2:be718c1f",
+      "label": "line 2",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "table:migration_probe",
+      "label": "migration_probe",
+      "type": "table",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\services\\schema_checks.py:procedure_body_example",
+      "label": "procedure_body_example",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\services\\schema_checks.py:13:b67eb419",
+      "label": "line 13",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "file:data\\demo_sakila\\app\\services\\search.py",
+      "label": "search.py",
+      "type": "file",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\services\\search.py:search_customers",
+      "label": "search_customers",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\services\\search.py:2:0a6010ef",
+      "label": "line 2",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\services\\search.py:search_films",
+      "label": "search_films",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\services\\search.py:7:09ac88bd",
+      "label": "line 7",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "table:film",
+      "label": "film",
+      "type": "table",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\services\\search.py:search_orders",
+      "label": "search_orders",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\services\\search.py:12:f17d5e13",
+      "label": "line 12",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\services\\search.py:search_tags",
+      "label": "search_tags",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\services\\search.py:17:7bf44308",
+      "label": "line 17",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\services\\search.py:paged_films_with_total",
+      "label": "paged_films_with_total",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\services\\search.py:22:75663ee1",
+      "label": "line 22",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "function:data\\demo_sakila\\app\\services\\search.py:mixed_case_identifier",
+      "label": "mixed_case_identifier",
+      "type": "function",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\services\\search.py:27:a0a3d279",
+      "label": "line 27",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\services\\search.py:2:962f742e",
+      "label": "line 2",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\services\\search.py:7:63b07ae8",
+      "label": "line 7",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "query:data\\demo_sakila\\app\\services\\search.py:12:03cd7fd7",
+      "label": "line 12",
+      "type": "query",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_CONN_001:data\\demo_sakila\\app\\config\\database.py:3:2f5cce57",
+      "label": "MYSQL_CONN_001",
+      "type": "finding",
+      "risk_score": 86,
+      "metadata": {
+        "severity": "critical"
+      }
+    },
+    {
+      "id": "fix:MYSQL_CONN_001:data\\demo_sakila\\app\\config\\database.py:3",
+      "label": "postgresql+psycopg2://user:password@host",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_ORM_SQLA_002:data\\demo_sakila\\app\\models\\order.py:2:5a939b07",
+      "label": "MYSQL_ORM_SQLA_002",
+      "type": "finding",
+      "risk_score": 53,
+      "metadata": {
+        "severity": "high"
+      }
+    },
+    {
+      "id": "fix:MYSQL_ORM_SQLA_002:data\\demo_sakila\\app\\models\\order.py:2",
+      "label": "Replace MySQL dialect imports with porta",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_ORM_SQLA_003:data\\demo_sakila\\app\\models\\order.py:2:5a939b07",
+      "label": "MYSQL_ORM_SQLA_003",
+      "type": "finding",
+      "risk_score": 49,
+      "metadata": {
+        "severity": "medium"
+      }
+    },
+    {
+      "id": "fix:MYSQL_ORM_SQLA_003:data\\demo_sakila\\app\\models\\order.py:2",
+      "label": "Use sqlalchemy.Boolean or sqlalchemy.Sma",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_ORM_SQLA_004:data\\demo_sakila\\app\\models\\order.py:2:5a939b07",
+      "label": "MYSQL_ORM_SQLA_004",
+      "type": "finding",
+      "risk_score": 49,
+      "metadata": {
+        "severity": "medium"
+      }
+    },
+    {
+      "id": "fix:MYSQL_ORM_SQLA_004:data\\demo_sakila\\app\\models\\order.py:2",
+      "label": "Use sqlalchemy.Text or sqlalchemy.LargeB",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_TABLE_001:data\\demo_sakila\\app\\models\\order.py:12:3e14c431",
+      "label": "MYSQL_TABLE_001",
+      "type": "finding",
+      "risk_score": 38,
+      "metadata": {
+        "severity": "medium"
+      }
+    },
+    {
+      "id": "fix:MYSQL_TABLE_001:data\\demo_sakila\\app\\models\\order.py:12",
+      "label": "Remove mysql_charset and rely on the Pos",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_TABLE_002:data\\demo_sakila\\app\\models\\order.py:13:9f5fdee6",
+      "label": "MYSQL_TABLE_002",
+      "type": "finding",
+      "risk_score": 38,
+      "metadata": {
+        "severity": "medium"
+      }
+    },
+    {
+      "id": "fix:MYSQL_TABLE_002:data\\demo_sakila\\app\\models\\order.py:13",
+      "label": "Remove mysql_engine from SQLAlchemy tabl",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_AGG_001:data\\demo_sakila\\app\\models\\order.py:18:02a2343e",
+      "label": "MYSQL_AGG_001",
+      "type": "finding",
+      "risk_score": 77,
+      "metadata": {
+        "severity": "critical"
+      }
+    },
+    {
+      "id": "fix:MYSQL_AGG_001:data\\demo_sakila\\app\\models\\order.py:18",
+      "label": "string_agg(actor.name, ',')",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_ORM_SQLA_001:data\\demo_sakila\\app\\models\\order.py:18:02a2343e",
+      "label": "MYSQL_ORM_SQLA_001",
+      "type": "finding",
+      "risk_score": 77,
+      "metadata": {
+        "severity": "critical"
+      }
+    },
+    {
+      "id": "fix:MYSQL_ORM_SQLA_001:data\\demo_sakila\\app\\models\\order.py:18",
+      "label": "func.string_agg(Order.status, ',')",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_AGG_001:data\\demo_sakila\\app\\reports\\sales.py:5:8901830e",
+      "label": "MYSQL_AGG_001",
+      "type": "finding",
+      "risk_score": 77,
+      "metadata": {
+        "severity": "critical"
+      }
+    },
+    {
+      "id": "fix:MYSQL_AGG_001:data\\demo_sakila\\app\\reports\\sales.py:5",
+      "label": "string_agg(actor.name, ',')",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_PROC_001:data\\demo_sakila\\app\\reports\\sales.py:20:98e99a5d",
+      "label": "MYSQL_PROC_001",
+      "type": "finding",
+      "risk_score": 57,
+      "metadata": {
+        "severity": "high"
+      }
+    },
+    {
+      "id": "fix:MYSQL_PROC_001:data\\demo_sakila\\app\\reports\\sales.py:20",
+      "label": "Review and rewrite rewards.calculate_tie",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_FUNC_004:data\\demo_sakila\\app\\reports\\sales.py:25:bfb7ed76",
+      "label": "MYSQL_FUNC_004",
+      "type": "finding",
+      "risk_score": 55,
+      "metadata": {
+        "severity": "high"
+      }
+    },
+    {
+      "id": "fix:MYSQL_FUNC_004:data\\demo_sakila\\app\\reports\\sales.py:25",
+      "label": "to_char(payment.payment_date, 'YYYY-MM-D",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_TIME_002:data\\demo_sakila\\app\\reports\\sales.py:25:bfb7ed76",
+      "label": "MYSQL_TIME_002",
+      "type": "finding",
+      "risk_score": 32,
+      "metadata": {
+        "severity": "medium"
+      }
+    },
+    {
+      "id": "fix:MYSQL_TIME_002:data\\demo_sakila\\app\\reports\\sales.py:25",
+      "label": "CURRENT_TIMESTAMP",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_JSON_001:data\\demo_sakila\\app\\routes\\customer.py:2:b04c6b93",
+      "label": "MYSQL_JSON_001",
+      "type": "finding",
+      "risk_score": 82,
+      "metadata": {
+        "severity": "critical"
+      }
+    },
+    {
+      "id": "fix:MYSQL_JSON_001:data\\demo_sakila\\app\\routes\\customer.py:2",
+      "label": "customer.profile ->> 'city'",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_LIMIT_001:data\\demo_sakila\\app\\routes\\customer.py:2:b04c6b93",
+      "label": "MYSQL_LIMIT_001",
+      "type": "finding",
+      "risk_score": 81,
+      "metadata": {
+        "severity": "critical"
+      }
+    },
+    {
+      "id": "fix:MYSQL_LIMIT_001:data\\demo_sakila\\app\\routes\\customer.py:2",
+      "label": "SELECT * FROM customer LIMIT 10 OFFSET 2",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_IDENT_001:data\\demo_sakila\\app\\routes\\customer.py:13:c2665dc5",
+      "label": "MYSQL_IDENT_001",
+      "type": "finding",
+      "risk_score": 61,
+      "metadata": {
+        "severity": "high"
+      }
+    },
+    {
+      "id": "fix:MYSQL_IDENT_001:data\\demo_sakila\\app\\routes\\customer.py:13",
+      "label": "\"orders\"",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_DATE_001:data\\demo_sakila\\app\\routes\\customer.py:18:b55b6c30",
+      "label": "MYSQL_DATE_001",
+      "type": "finding",
+      "risk_score": 67,
+      "metadata": {
+        "severity": "critical"
+      }
+    },
+    {
+      "id": "fix:MYSQL_DATE_001:data\\demo_sakila\\app\\routes\\customer.py:18",
+      "label": "NULL",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_JSON_002:data\\demo_sakila\\app\\routes\\customer.py:23:da3517b3",
+      "label": "MYSQL_JSON_002",
+      "type": "finding",
+      "risk_score": 61,
+      "metadata": {
+        "severity": "high"
+      }
+    },
+    {
+      "id": "fix:MYSQL_JSON_002:data\\demo_sakila\\app\\routes\\customer.py:23",
+      "label": "customer.profile ->> 'city'",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_JSON_003:data\\demo_sakila\\app\\routes\\customer.py:23:da3517b3",
+      "label": "MYSQL_JSON_003",
+      "type": "finding",
+      "risk_score": 62,
+      "metadata": {
+        "severity": "high"
+      }
+    },
+    {
+      "id": "fix:MYSQL_JSON_003:data\\demo_sakila\\app\\routes\\customer.py:23",
+      "label": "customer.profile @> '{\"city\":\"Pune\"}'::j",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_FUNC_001:data\\demo_sakila\\app\\routes\\customer.py:32:b451abba",
+      "label": "MYSQL_FUNC_001",
+      "type": "finding",
+      "risk_score": 60,
+      "metadata": {
+        "severity": "high"
+      }
+    },
+    {
+      "id": "fix:MYSQL_FUNC_001:data\\demo_sakila\\app\\routes\\customer.py:32",
+      "label": "COALESCE(customer.email, 'unknown')",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_FUNC_002:data\\demo_sakila\\app\\routes\\customer.py:32:b451abba",
+      "label": "MYSQL_FUNC_002",
+      "type": "finding",
+      "risk_score": 40,
+      "metadata": {
+        "severity": "medium"
+      }
+    },
+    {
+      "id": "fix:MYSQL_FUNC_002:data\\demo_sakila\\app\\routes\\customer.py:32",
+      "label": "concat_ws(' ', customer.first_name, cust",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:DYNAMIC_SQL_001:data\\demo_sakila\\app\\routes\\customer.py:13:21055d96",
+      "label": "DYNAMIC_SQL_001",
+      "type": "finding",
+      "risk_score": 37,
+      "metadata": {
+        "severity": "high"
+      }
+    },
+    {
+      "id": "fix:DYNAMIC_SQL_001:data\\demo_sakila\\app\\routes\\customer.py:13",
+      "label": "Use parameterized SQL and add migration ",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_IDENT_001:data\\demo_sakila\\app\\routes\\customer.py:13:21055d96",
+      "label": "MYSQL_IDENT_001",
+      "type": "finding",
+      "risk_score": 55,
+      "metadata": {
+        "severity": "high"
+      }
+    },
+    {
+      "id": "finding:MYSQL_TYPE_001:data\\demo_sakila\\app\\services\\schema_checks.py:2:4f6b3505",
+      "label": "MYSQL_TYPE_001",
+      "type": "finding",
+      "risk_score": 56,
+      "metadata": {
+        "severity": "high"
+      }
+    },
+    {
+      "id": "fix:MYSQL_TYPE_001:data\\demo_sakila\\app\\services\\schema_checks.py:2",
+      "label": "active boolean NOT NULL DEFAULT true",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_TYPE_002:data\\demo_sakila\\app\\services\\schema_checks.py:2:4f6b3505",
+      "label": "MYSQL_TYPE_002",
+      "type": "finding",
+      "risk_score": 58,
+      "metadata": {
+        "severity": "high"
+      }
+    },
+    {
+      "id": "fix:MYSQL_TYPE_002:data\\demo_sakila\\app\\services\\schema_checks.py:2",
+      "label": "CREATE TYPE order_status AS ENUM ('new',",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_TYPE_003:data\\demo_sakila\\app\\services\\schema_checks.py:2:4f6b3505",
+      "label": "MYSQL_TYPE_003",
+      "type": "finding",
+      "risk_score": 57,
+      "metadata": {
+        "severity": "high"
+      }
+    },
+    {
+      "id": "fix:MYSQL_TYPE_003:data\\demo_sakila\\app\\services\\schema_checks.py:2",
+      "label": "customer_id bigint CHECK (customer_id >=",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_PROC_002:data\\demo_sakila\\app\\services\\schema_checks.py:13:1822a67f",
+      "label": "MYSQL_PROC_002",
+      "type": "finding",
+      "risk_score": 64,
+      "metadata": {
+        "severity": "high"
+      }
+    },
+    {
+      "id": "fix:MYSQL_PROC_002:data\\demo_sakila\\app\\services\\schema_checks.py:13",
+      "label": "Rewrite the procedure body as PL/pgSQL a",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_TIME_002:data\\demo_sakila\\app\\services\\schema_checks.py:13:1822a67f",
+      "label": "MYSQL_TIME_002",
+      "type": "finding",
+      "risk_score": 38,
+      "metadata": {
+        "severity": "medium"
+      }
+    },
+    {
+      "id": "fix:MYSQL_TIME_002:data\\demo_sakila\\app\\services\\schema_checks.py:13",
+      "label": "CURRENT_TIMESTAMP",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_LIMIT_001:data\\demo_sakila\\app\\services\\search.py:7:09ac88bd",
+      "label": "MYSQL_LIMIT_001",
+      "type": "finding",
+      "risk_score": 81,
+      "metadata": {
+        "severity": "critical"
+      }
+    },
+    {
+      "id": "fix:MYSQL_LIMIT_001:data\\demo_sakila\\app\\services\\search.py:7",
+      "label": "SELECT * FROM customer LIMIT 10 OFFSET 2",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_IDENT_001:data\\demo_sakila\\app\\services\\search.py:12:f17d5e13",
+      "label": "MYSQL_IDENT_001",
+      "type": "finding",
+      "risk_score": 61,
+      "metadata": {
+        "severity": "high"
+      }
+    },
+    {
+      "id": "fix:MYSQL_IDENT_001:data\\demo_sakila\\app\\services\\search.py:12",
+      "label": "\"orders\"",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_FUNC_003:data\\demo_sakila\\app\\services\\search.py:17:7bf44308",
+      "label": "MYSQL_FUNC_003",
+      "type": "finding",
+      "risk_score": 71,
+      "metadata": {
+        "severity": "critical"
+      }
+    },
+    {
+      "id": "fix:MYSQL_FUNC_003:data\\demo_sakila\\app\\services\\search.py:17",
+      "label": "'vip' = ANY(string_to_array(customer.tag",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_PAGINATION_002:data\\demo_sakila\\app\\services\\search.py:22:75663ee1",
+      "label": "MYSQL_PAGINATION_002",
+      "type": "finding",
+      "risk_score": 66,
+      "metadata": {
+        "severity": "critical"
+      }
+    },
+    {
+      "id": "fix:MYSQL_PAGINATION_002:data\\demo_sakila\\app\\services\\search.py:22",
+      "label": "COUNT(*) OVER () AS total_count",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_CASE_001:data\\demo_sakila\\app\\services\\search.py:27:a0a3d279",
+      "label": "MYSQL_CASE_001",
+      "type": "finding",
+      "risk_score": 38,
+      "metadata": {
+        "severity": "medium"
+      }
+    },
+    {
+      "id": "fix:MYSQL_CASE_001:data\\demo_sakila\\app\\services\\search.py:27",
+      "label": "Use unquoted lowercase identifiers such ",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:DYNAMIC_SQL_001:data\\demo_sakila\\app\\services\\search.py:2:962f742e",
+      "label": "DYNAMIC_SQL_001",
+      "type": "finding",
+      "risk_score": 37,
+      "metadata": {
+        "severity": "medium"
+      }
+    },
+    {
+      "id": "fix:DYNAMIC_SQL_001:data\\demo_sakila\\app\\services\\search.py:2",
+      "label": "Use parameterized SQL and add migration ",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:DYNAMIC_SQL_001:data\\demo_sakila\\app\\services\\search.py:7:63b07ae8",
+      "label": "DYNAMIC_SQL_001",
+      "type": "finding",
+      "risk_score": 37,
+      "metadata": {
+        "severity": "high"
+      }
+    },
+    {
+      "id": "fix:DYNAMIC_SQL_001:data\\demo_sakila\\app\\services\\search.py:7",
+      "label": "Use parameterized SQL and add migration ",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_LIMIT_001:data\\demo_sakila\\app\\services\\search.py:7:63b07ae8",
+      "label": "MYSQL_LIMIT_001",
+      "type": "finding",
+      "risk_score": 73,
+      "metadata": {
+        "severity": "critical"
+      }
+    },
+    {
+      "id": "finding:DYNAMIC_SQL_001:data\\demo_sakila\\app\\services\\search.py:12:03cd7fd7",
+      "label": "DYNAMIC_SQL_001",
+      "type": "finding",
+      "risk_score": 37,
+      "metadata": {
+        "severity": "high"
+      }
+    },
+    {
+      "id": "fix:DYNAMIC_SQL_001:data\\demo_sakila\\app\\services\\search.py:12",
+      "label": "Use parameterized SQL and add migration ",
+      "type": "fix",
+      "risk_score": null,
+      "metadata": {}
+    },
+    {
+      "id": "finding:MYSQL_IDENT_001:data\\demo_sakila\\app\\services\\search.py:12:03cd7fd7",
+      "label": "MYSQL_IDENT_001",
+      "type": "finding",
+      "risk_score": 55,
+      "metadata": {
+        "severity": "high"
+      }
+    }
+  ],
+  "graph_edges": [
+    {
+      "source": "file:data\\demo_sakila\\app\\config\\database.py",
+      "target": "function:data\\demo_sakila\\app\\config\\database.py:<module>",
+      "relationship": "contains"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\config\\database.py:<module>",
+      "target": "query:data\\demo_sakila\\app\\config\\database.py:3:98741b52",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\config\\database.py:3:98741b52",
+      "target": "finding:MYSQL_CONN_001:data\\demo_sakila\\app\\config\\database.py:3:2f5cce57",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\models\\order.py",
+      "target": "function:data\\demo_sakila\\app\\models\\order.py:<module>",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\models\\order.py",
+      "target": "function:data\\demo_sakila\\app\\models\\order.py:order_status_rollup",
+      "relationship": "contains"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\models\\order.py:<module>",
+      "target": "query:data\\demo_sakila\\app\\models\\order.py:2:5a939b07",
+      "relationship": "executes"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\models\\order.py:<module>",
+      "target": "query:data\\demo_sakila\\app\\models\\order.py:12:3e14c431",
+      "relationship": "executes"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\models\\order.py:<module>",
+      "target": "query:data\\demo_sakila\\app\\models\\order.py:13:9f5fdee6",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\models\\order.py:2:5a939b07",
+      "target": "finding:MYSQL_ORM_SQLA_002:data\\demo_sakila\\app\\models\\order.py:2:5a939b07",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\models\\order.py:2:5a939b07",
+      "target": "finding:MYSQL_ORM_SQLA_003:data\\demo_sakila\\app\\models\\order.py:2:5a939b07",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\models\\order.py:2:5a939b07",
+      "target": "finding:MYSQL_ORM_SQLA_004:data\\demo_sakila\\app\\models\\order.py:2:5a939b07",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\models\\order.py:12:3e14c431",
+      "target": "finding:MYSQL_TABLE_001:data\\demo_sakila\\app\\models\\order.py:12:3e14c431",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\models\\order.py:13:9f5fdee6",
+      "target": "finding:MYSQL_TABLE_002:data\\demo_sakila\\app\\models\\order.py:13:9f5fdee6",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\models\\order.py:order_status_rollup",
+      "target": "query:data\\demo_sakila\\app\\models\\order.py:18:02a2343e",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\models\\order.py:18:02a2343e",
+      "target": "finding:MYSQL_AGG_001:data\\demo_sakila\\app\\models\\order.py:18:02a2343e",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\models\\order.py:18:02a2343e",
+      "target": "finding:MYSQL_ORM_SQLA_001:data\\demo_sakila\\app\\models\\order.py:18:02a2343e",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\reports\\sales.py",
+      "target": "function:data\\demo_sakila\\app\\reports\\sales.py:actor_rollup",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\reports\\sales.py",
+      "target": "function:data\\demo_sakila\\app\\reports\\sales.py:call_rewards",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\reports\\sales.py",
+      "target": "function:data\\demo_sakila\\app\\reports\\sales.py:payment_export",
+      "relationship": "contains"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\reports\\sales.py:actor_rollup",
+      "target": "query:data\\demo_sakila\\app\\reports\\sales.py:5:1596b110",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\reports\\sales.py:5:1596b110",
+      "target": "table:actor",
+      "relationship": "touches"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\reports\\sales.py:5:1596b110",
+      "target": "table:customer",
+      "relationship": "touches"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\reports\\sales.py:5:1596b110",
+      "target": "table:film_actor",
+      "relationship": "touches"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\reports\\sales.py:5:1596b110",
+      "target": "table:inventory",
+      "relationship": "touches"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\reports\\sales.py:5:1596b110",
+      "target": "table:rental",
+      "relationship": "touches"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\reports\\sales.py:5:1596b110",
+      "target": "finding:MYSQL_AGG_001:data\\demo_sakila\\app\\reports\\sales.py:5:8901830e",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\reports\\sales.py:call_rewards",
+      "target": "query:data\\demo_sakila\\app\\reports\\sales.py:20:98e99a5d",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\reports\\sales.py:20:98e99a5d",
+      "target": "finding:MYSQL_PROC_001:data\\demo_sakila\\app\\reports\\sales.py:20:98e99a5d",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\reports\\sales.py:payment_export",
+      "target": "query:data\\demo_sakila\\app\\reports\\sales.py:25:2c30b5d7",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\reports\\sales.py:25:2c30b5d7",
+      "target": "table:payment",
+      "relationship": "touches"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\reports\\sales.py:25:2c30b5d7",
+      "target": "finding:MYSQL_FUNC_004:data\\demo_sakila\\app\\reports\\sales.py:25:bfb7ed76",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\reports\\sales.py:25:2c30b5d7",
+      "target": "finding:MYSQL_TIME_002:data\\demo_sakila\\app\\reports\\sales.py:25:bfb7ed76",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\routes\\customer.py",
+      "target": "function:data\\demo_sakila\\app\\routes\\customer.py:list_customers",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\routes\\customer.py",
+      "target": "function:data\\demo_sakila\\app\\routes\\customer.py:load_order",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\routes\\customer.py",
+      "target": "function:data\\demo_sakila\\app\\routes\\customer.py:inactive_customers",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\routes\\customer.py",
+      "target": "function:data\\demo_sakila\\app\\routes\\customer.py:profile_filters",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\routes\\customer.py",
+      "target": "function:data\\demo_sakila\\app\\routes\\customer.py:customer_name_fallback",
+      "relationship": "contains"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\routes\\customer.py:list_customers",
+      "target": "query:data\\demo_sakila\\app\\routes\\customer.py:2:7f08dd31",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\routes\\customer.py:2:7f08dd31",
+      "target": "finding:MYSQL_JSON_001:data\\demo_sakila\\app\\routes\\customer.py:2:b04c6b93",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\routes\\customer.py:2:7f08dd31",
+      "target": "finding:MYSQL_LIMIT_001:data\\demo_sakila\\app\\routes\\customer.py:2:b04c6b93",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\routes\\customer.py:load_order",
+      "target": "query:data\\demo_sakila\\app\\routes\\customer.py:13:c2665dc5",
+      "relationship": "executes"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\routes\\customer.py:load_order",
+      "target": "query:data\\demo_sakila\\app\\routes\\customer.py:13:21055d96",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\routes\\customer.py:13:c2665dc5",
+      "target": "table:orders",
+      "relationship": "touches"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\routes\\customer.py:inactive_customers",
+      "target": "query:data\\demo_sakila\\app\\routes\\customer.py:18:b55b6c30",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\routes\\customer.py:18:b55b6c30",
+      "target": "table:customer",
+      "relationship": "touches"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\routes\\customer.py:18:b55b6c30",
+      "target": "finding:MYSQL_DATE_001:data\\demo_sakila\\app\\routes\\customer.py:18:b55b6c30",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\routes\\customer.py:profile_filters",
+      "target": "query:data\\demo_sakila\\app\\routes\\customer.py:23:6c009a48",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\routes\\customer.py:23:6c009a48",
+      "target": "table:customer",
+      "relationship": "touches"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\routes\\customer.py:23:6c009a48",
+      "target": "finding:MYSQL_JSON_002:data\\demo_sakila\\app\\routes\\customer.py:23:da3517b3",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\routes\\customer.py:23:6c009a48",
+      "target": "finding:MYSQL_JSON_003:data\\demo_sakila\\app\\routes\\customer.py:23:da3517b3",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\routes\\customer.py:customer_name_fallback",
+      "target": "query:data\\demo_sakila\\app\\routes\\customer.py:32:e3d61956",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\routes\\customer.py:32:e3d61956",
+      "target": "table:customer",
+      "relationship": "touches"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\routes\\customer.py:32:e3d61956",
+      "target": "finding:MYSQL_FUNC_001:data\\demo_sakila\\app\\routes\\customer.py:32:b451abba",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\routes\\customer.py:32:e3d61956",
+      "target": "finding:MYSQL_FUNC_002:data\\demo_sakila\\app\\routes\\customer.py:32:b451abba",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\routes\\customer.py:13:21055d96",
+      "target": "finding:MYSQL_IDENT_001:data\\demo_sakila\\app\\routes\\customer.py:13:c2665dc5",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\routes\\customer.py:13:21055d96",
+      "target": "finding:DYNAMIC_SQL_001:data\\demo_sakila\\app\\routes\\customer.py:13:21055d96",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\routes\\customer.py:13:21055d96",
+      "target": "finding:MYSQL_IDENT_001:data\\demo_sakila\\app\\routes\\customer.py:13:21055d96",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\services\\schema_checks.py",
+      "target": "function:data\\demo_sakila\\app\\services\\schema_checks.py:mysql_type_migration_notes",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\services\\schema_checks.py",
+      "target": "function:data\\demo_sakila\\app\\services\\schema_checks.py:procedure_body_example",
+      "relationship": "contains"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\services\\schema_checks.py:mysql_type_migration_notes",
+      "target": "query:data\\demo_sakila\\app\\services\\schema_checks.py:2:be718c1f",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\schema_checks.py:2:be718c1f",
+      "target": "table:migration_probe",
+      "relationship": "touches"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\schema_checks.py:2:be718c1f",
+      "target": "finding:MYSQL_TYPE_001:data\\demo_sakila\\app\\services\\schema_checks.py:2:4f6b3505",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\schema_checks.py:2:be718c1f",
+      "target": "finding:MYSQL_TYPE_002:data\\demo_sakila\\app\\services\\schema_checks.py:2:4f6b3505",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\schema_checks.py:2:be718c1f",
+      "target": "finding:MYSQL_TYPE_003:data\\demo_sakila\\app\\services\\schema_checks.py:2:4f6b3505",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\services\\schema_checks.py:procedure_body_example",
+      "target": "query:data\\demo_sakila\\app\\services\\schema_checks.py:13:b67eb419",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\schema_checks.py:13:b67eb419",
+      "target": "finding:MYSQL_PROC_002:data\\demo_sakila\\app\\services\\schema_checks.py:13:1822a67f",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\schema_checks.py:13:b67eb419",
+      "target": "finding:MYSQL_TIME_002:data\\demo_sakila\\app\\services\\schema_checks.py:13:1822a67f",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\services\\search.py",
+      "target": "function:data\\demo_sakila\\app\\services\\search.py:search_customers",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\services\\search.py",
+      "target": "function:data\\demo_sakila\\app\\services\\search.py:search_films",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\services\\search.py",
+      "target": "function:data\\demo_sakila\\app\\services\\search.py:search_orders",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\services\\search.py",
+      "target": "function:data\\demo_sakila\\app\\services\\search.py:search_tags",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\services\\search.py",
+      "target": "function:data\\demo_sakila\\app\\services\\search.py:paged_films_with_total",
+      "relationship": "contains"
+    },
+    {
+      "source": "file:data\\demo_sakila\\app\\services\\search.py",
+      "target": "function:data\\demo_sakila\\app\\services\\search.py:mixed_case_identifier",
+      "relationship": "contains"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\services\\search.py:search_customers",
+      "target": "query:data\\demo_sakila\\app\\services\\search.py:2:0a6010ef",
+      "relationship": "executes"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\services\\search.py:search_customers",
+      "target": "query:data\\demo_sakila\\app\\services\\search.py:2:962f742e",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\search.py:2:0a6010ef",
+      "target": "table:customer",
+      "relationship": "touches"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\services\\search.py:search_films",
+      "target": "query:data\\demo_sakila\\app\\services\\search.py:7:09ac88bd",
+      "relationship": "executes"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\services\\search.py:search_films",
+      "target": "query:data\\demo_sakila\\app\\services\\search.py:7:63b07ae8",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\search.py:7:09ac88bd",
+      "target": "table:film",
+      "relationship": "touches"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\services\\search.py:search_orders",
+      "target": "query:data\\demo_sakila\\app\\services\\search.py:12:f17d5e13",
+      "relationship": "executes"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\services\\search.py:search_orders",
+      "target": "query:data\\demo_sakila\\app\\services\\search.py:12:03cd7fd7",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\search.py:12:f17d5e13",
+      "target": "table:orders",
+      "relationship": "touches"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\services\\search.py:search_tags",
+      "target": "query:data\\demo_sakila\\app\\services\\search.py:17:7bf44308",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\search.py:17:7bf44308",
+      "target": "finding:MYSQL_FUNC_003:data\\demo_sakila\\app\\services\\search.py:17:7bf44308",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\services\\search.py:paged_films_with_total",
+      "target": "query:data\\demo_sakila\\app\\services\\search.py:22:75663ee1",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\search.py:22:75663ee1",
+      "target": "table:film",
+      "relationship": "touches"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\search.py:22:75663ee1",
+      "target": "finding:MYSQL_PAGINATION_002:data\\demo_sakila\\app\\services\\search.py:22:75663ee1",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "function:data\\demo_sakila\\app\\services\\search.py:mixed_case_identifier",
+      "target": "query:data\\demo_sakila\\app\\services\\search.py:27:a0a3d279",
+      "relationship": "executes"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\search.py:27:a0a3d279",
+      "target": "table:customer",
+      "relationship": "touches"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\search.py:27:a0a3d279",
+      "target": "finding:MYSQL_CASE_001:data\\demo_sakila\\app\\services\\search.py:27:a0a3d279",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\search.py:2:962f742e",
+      "target": "finding:DYNAMIC_SQL_001:data\\demo_sakila\\app\\services\\search.py:2:962f742e",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\search.py:7:63b07ae8",
+      "target": "finding:MYSQL_LIMIT_001:data\\demo_sakila\\app\\services\\search.py:7:09ac88bd",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\search.py:7:63b07ae8",
+      "target": "finding:DYNAMIC_SQL_001:data\\demo_sakila\\app\\services\\search.py:7:63b07ae8",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\search.py:7:63b07ae8",
+      "target": "finding:MYSQL_LIMIT_001:data\\demo_sakila\\app\\services\\search.py:7:63b07ae8",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\search.py:12:03cd7fd7",
+      "target": "finding:MYSQL_IDENT_001:data\\demo_sakila\\app\\services\\search.py:12:f17d5e13",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\search.py:12:03cd7fd7",
+      "target": "finding:DYNAMIC_SQL_001:data\\demo_sakila\\app\\services\\search.py:12:03cd7fd7",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "query:data\\demo_sakila\\app\\services\\search.py:12:03cd7fd7",
+      "target": "finding:MYSQL_IDENT_001:data\\demo_sakila\\app\\services\\search.py:12:03cd7fd7",
+      "relationship": "has_finding"
+    },
+    {
+      "source": "finding:MYSQL_CONN_001:data\\demo_sakila\\app\\config\\database.py:3:2f5cce57",
+      "target": "fix:MYSQL_CONN_001:data\\demo_sakila\\app\\config\\database.py:3",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_ORM_SQLA_002:data\\demo_sakila\\app\\models\\order.py:2:5a939b07",
+      "target": "fix:MYSQL_ORM_SQLA_002:data\\demo_sakila\\app\\models\\order.py:2",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_ORM_SQLA_003:data\\demo_sakila\\app\\models\\order.py:2:5a939b07",
+      "target": "fix:MYSQL_ORM_SQLA_003:data\\demo_sakila\\app\\models\\order.py:2",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_ORM_SQLA_004:data\\demo_sakila\\app\\models\\order.py:2:5a939b07",
+      "target": "fix:MYSQL_ORM_SQLA_004:data\\demo_sakila\\app\\models\\order.py:2",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_TABLE_001:data\\demo_sakila\\app\\models\\order.py:12:3e14c431",
+      "target": "fix:MYSQL_TABLE_001:data\\demo_sakila\\app\\models\\order.py:12",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_TABLE_002:data\\demo_sakila\\app\\models\\order.py:13:9f5fdee6",
+      "target": "fix:MYSQL_TABLE_002:data\\demo_sakila\\app\\models\\order.py:13",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_AGG_001:data\\demo_sakila\\app\\models\\order.py:18:02a2343e",
+      "target": "fix:MYSQL_AGG_001:data\\demo_sakila\\app\\models\\order.py:18",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_ORM_SQLA_001:data\\demo_sakila\\app\\models\\order.py:18:02a2343e",
+      "target": "fix:MYSQL_ORM_SQLA_001:data\\demo_sakila\\app\\models\\order.py:18",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_AGG_001:data\\demo_sakila\\app\\reports\\sales.py:5:8901830e",
+      "target": "fix:MYSQL_AGG_001:data\\demo_sakila\\app\\reports\\sales.py:5",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_PROC_001:data\\demo_sakila\\app\\reports\\sales.py:20:98e99a5d",
+      "target": "fix:MYSQL_PROC_001:data\\demo_sakila\\app\\reports\\sales.py:20",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_FUNC_004:data\\demo_sakila\\app\\reports\\sales.py:25:bfb7ed76",
+      "target": "fix:MYSQL_FUNC_004:data\\demo_sakila\\app\\reports\\sales.py:25",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_TIME_002:data\\demo_sakila\\app\\reports\\sales.py:25:bfb7ed76",
+      "target": "fix:MYSQL_TIME_002:data\\demo_sakila\\app\\reports\\sales.py:25",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_JSON_001:data\\demo_sakila\\app\\routes\\customer.py:2:b04c6b93",
+      "target": "fix:MYSQL_JSON_001:data\\demo_sakila\\app\\routes\\customer.py:2",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_LIMIT_001:data\\demo_sakila\\app\\routes\\customer.py:2:b04c6b93",
+      "target": "fix:MYSQL_LIMIT_001:data\\demo_sakila\\app\\routes\\customer.py:2",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_IDENT_001:data\\demo_sakila\\app\\routes\\customer.py:13:c2665dc5",
+      "target": "fix:MYSQL_IDENT_001:data\\demo_sakila\\app\\routes\\customer.py:13",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_DATE_001:data\\demo_sakila\\app\\routes\\customer.py:18:b55b6c30",
+      "target": "fix:MYSQL_DATE_001:data\\demo_sakila\\app\\routes\\customer.py:18",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_JSON_002:data\\demo_sakila\\app\\routes\\customer.py:23:da3517b3",
+      "target": "fix:MYSQL_JSON_002:data\\demo_sakila\\app\\routes\\customer.py:23",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_JSON_003:data\\demo_sakila\\app\\routes\\customer.py:23:da3517b3",
+      "target": "fix:MYSQL_JSON_003:data\\demo_sakila\\app\\routes\\customer.py:23",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_FUNC_001:data\\demo_sakila\\app\\routes\\customer.py:32:b451abba",
+      "target": "fix:MYSQL_FUNC_001:data\\demo_sakila\\app\\routes\\customer.py:32",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_FUNC_002:data\\demo_sakila\\app\\routes\\customer.py:32:b451abba",
+      "target": "fix:MYSQL_FUNC_002:data\\demo_sakila\\app\\routes\\customer.py:32",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:DYNAMIC_SQL_001:data\\demo_sakila\\app\\routes\\customer.py:13:21055d96",
+      "target": "fix:DYNAMIC_SQL_001:data\\demo_sakila\\app\\routes\\customer.py:13",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_IDENT_001:data\\demo_sakila\\app\\routes\\customer.py:13:21055d96",
+      "target": "fix:MYSQL_IDENT_001:data\\demo_sakila\\app\\routes\\customer.py:13",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_TYPE_001:data\\demo_sakila\\app\\services\\schema_checks.py:2:4f6b3505",
+      "target": "fix:MYSQL_TYPE_001:data\\demo_sakila\\app\\services\\schema_checks.py:2",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_TYPE_002:data\\demo_sakila\\app\\services\\schema_checks.py:2:4f6b3505",
+      "target": "fix:MYSQL_TYPE_002:data\\demo_sakila\\app\\services\\schema_checks.py:2",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_TYPE_003:data\\demo_sakila\\app\\services\\schema_checks.py:2:4f6b3505",
+      "target": "fix:MYSQL_TYPE_003:data\\demo_sakila\\app\\services\\schema_checks.py:2",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_PROC_002:data\\demo_sakila\\app\\services\\schema_checks.py:13:1822a67f",
+      "target": "fix:MYSQL_PROC_002:data\\demo_sakila\\app\\services\\schema_checks.py:13",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_TIME_002:data\\demo_sakila\\app\\services\\schema_checks.py:13:1822a67f",
+      "target": "fix:MYSQL_TIME_002:data\\demo_sakila\\app\\services\\schema_checks.py:13",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_LIMIT_001:data\\demo_sakila\\app\\services\\search.py:7:09ac88bd",
+      "target": "fix:MYSQL_LIMIT_001:data\\demo_sakila\\app\\services\\search.py:7",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_IDENT_001:data\\demo_sakila\\app\\services\\search.py:12:f17d5e13",
+      "target": "fix:MYSQL_IDENT_001:data\\demo_sakila\\app\\services\\search.py:12",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_FUNC_003:data\\demo_sakila\\app\\services\\search.py:17:7bf44308",
+      "target": "fix:MYSQL_FUNC_003:data\\demo_sakila\\app\\services\\search.py:17",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_PAGINATION_002:data\\demo_sakila\\app\\services\\search.py:22:75663ee1",
+      "target": "fix:MYSQL_PAGINATION_002:data\\demo_sakila\\app\\services\\search.py:22",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_CASE_001:data\\demo_sakila\\app\\services\\search.py:27:a0a3d279",
+      "target": "fix:MYSQL_CASE_001:data\\demo_sakila\\app\\services\\search.py:27",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:DYNAMIC_SQL_001:data\\demo_sakila\\app\\services\\search.py:2:962f742e",
+      "target": "fix:DYNAMIC_SQL_001:data\\demo_sakila\\app\\services\\search.py:2",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:DYNAMIC_SQL_001:data\\demo_sakila\\app\\services\\search.py:7:63b07ae8",
+      "target": "fix:DYNAMIC_SQL_001:data\\demo_sakila\\app\\services\\search.py:7",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_LIMIT_001:data\\demo_sakila\\app\\services\\search.py:7:63b07ae8",
+      "target": "fix:MYSQL_LIMIT_001:data\\demo_sakila\\app\\services\\search.py:7",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:DYNAMIC_SQL_001:data\\demo_sakila\\app\\services\\search.py:12:03cd7fd7",
+      "target": "fix:DYNAMIC_SQL_001:data\\demo_sakila\\app\\services\\search.py:12",
+      "relationship": "proposes"
+    },
+    {
+      "source": "finding:MYSQL_IDENT_001:data\\demo_sakila\\app\\services\\search.py:12:03cd7fd7",
+      "target": "fix:MYSQL_IDENT_001:data\\demo_sakila\\app\\services\\search.py:12",
+      "relationship": "proposes"
+    }
+  ],
+  "report_paths": {
+    "markdown": "reports\\migrationlens_report.md",
+    "json": "reports\\migrationlens_findings.json",
+    "sarif": "reports\\migrationlens.sarif",
+    "postgres_validation_audit": "reports\\postgres_validation_audit.md"
+  }
+}

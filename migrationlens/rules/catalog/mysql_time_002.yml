@@ -1,0 +1,20 @@
+rule_id: MYSQL_TIME_002
+name: MySQL NOW and SYSDATE behavior
+category: Date/time behavior risk
+severity: medium
+risk_level: REVIEW_REQUIRED
+pattern: "\\b(NOW|SYSDATE)\\s*\\("
+match_type: regex
+explanation: MySQL NOW and SYSDATE can differ in evaluation timing and timezone assumptions; PostgreSQL timestamp functions should be reviewed.
+postgres_fix: "CURRENT_TIMESTAMP"
+base_score: 42
+confidence: 0.85
+references:
+  - https://www.postgresql.org/docs/current/functions-datetime.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT NOW(), SYSDATE() FROM payment"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT CURRENT_TIMESTAMP FROM payment"
+    expected_finding: false

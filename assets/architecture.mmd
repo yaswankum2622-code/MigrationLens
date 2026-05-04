@@ -1,0 +1,24 @@
+flowchart LR
+    A[Python Java Node/TS C# code] --> B[Repo walker]
+    S[Optional MySQL DDL schema file] --> T[MySQL DDL reader]
+    B --> C[Python parser auto/tree-sitter/AST]
+    B --> X[Deterministic text parser]
+    B --> D[Dynamic SQL tracer]
+    C --> E[Touchpoints]
+    X --> E
+    D --> E
+    T --> R[Schema summary]
+    E --> F[YAML rule catalog]
+    F --> G[Findings]
+    R --> U[Schema-to-code mapper]
+    G --> U
+    U --> V[Schema impact]
+    G --> H[Risk scorer]
+    H --> I[Fix explainer]
+    I --> J[Validation sqlglot/postgres/auto]
+    J --> K[Readiness score]
+    J --> L[Blast-radius graph]
+    V --> M
+    V --> L
+    K --> M[Markdown JSON SARIF]
+    L --> N[Streamlit dashboard]

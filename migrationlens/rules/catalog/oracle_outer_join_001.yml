@@ -1,0 +1,21 @@
+rule_id: ORACLE_OUTER_JOIN_001
+name: Oracle legacy outer join operator
+category: Oracle SQL dialect incompatibility
+severity: high
+risk_level: WILL_BREAK
+pattern: '\(\+\)'
+match_type: regex
+source_dialect: oracle
+explanation: Oracle (+) outer join syntax is unsupported in PostgreSQL and must be rewritten to explicit LEFT or RIGHT JOIN.
+postgres_fix: "Rewrite using LEFT JOIN or RIGHT JOIN with explicit ON predicates."
+base_score: 72
+confidence: 0.95
+references:
+  - https://www.postgresql.org/docs/current/queries-table-expressions.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT * FROM employees e, departments d WHERE e.department_id = d.department_id(+)"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT * FROM employees e LEFT JOIN departments d ON e.department_id = d.department_id"
+    expected_finding: false

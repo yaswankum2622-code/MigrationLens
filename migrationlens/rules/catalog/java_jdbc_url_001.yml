@@ -1,0 +1,21 @@
+rule_id: JAVA_JDBC_URL_001
+name: Java MySQL JDBC URL
+category: Connection URL
+severity: critical
+risk_level: WILL_BREAK
+pattern: "jdbc:mysql://"
+match_type: contains
+source_dialect: java
+explanation: Java JDBC MySQL URLs must be replaced with PostgreSQL JDBC URLs and driver configuration.
+postgres_fix: "jdbc:postgresql://host:5432/database"
+base_score: 88
+confidence: 0.95
+references:
+  - https://jdbc.postgresql.org/documentation/use/
+test_fixtures:
+  - name: positive_example
+    input: 'String url = "jdbc:mysql://localhost:3306/sakila";'
+    expected_finding: true
+  - name: negative_example
+    input: 'String url = "jdbc:postgresql://localhost:5432/app";'
+    expected_finding: false

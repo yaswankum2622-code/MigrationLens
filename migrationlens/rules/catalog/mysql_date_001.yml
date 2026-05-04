@@ -1,0 +1,20 @@
+rule_id: MYSQL_DATE_001
+name: MySQL zero date literal
+category: Date/time behavior risk
+severity: high
+risk_level: WILL_BREAK
+pattern: "'0000-00-00'"
+match_type: contains
+explanation: MySQL can store zero dates in permissive modes, but PostgreSQL rejects invalid date literals.
+postgres_fix: "NULL"
+base_score: 72
+confidence: 0.95
+references:
+  - https://www.postgresql.org/docs/current/datatype-datetime.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT * FROM orders WHERE created_on = '0000-00-00'"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT * FROM orders WHERE created_on IS NULL"
+    expected_finding: false

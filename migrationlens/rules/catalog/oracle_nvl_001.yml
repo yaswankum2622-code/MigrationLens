@@ -1,0 +1,21 @@
+rule_id: ORACLE_NVL_001
+name: Oracle NVL function
+category: Unsupported function
+severity: medium
+risk_level: MIGHT_BREAK
+pattern: '\bNVL\s*\('
+match_type: regex
+source_dialect: oracle
+explanation: Oracle NVL should generally be rewritten to PostgreSQL COALESCE with compatible type behavior.
+postgres_fix: "COALESCE(value, fallback)"
+base_score: 48
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/functions-conditional.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT NVL(bonus, 0) FROM payroll"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT COALESCE(bonus, 0) FROM payroll"
+    expected_finding: false

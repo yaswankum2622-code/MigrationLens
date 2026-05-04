@@ -1,0 +1,21 @@
+rule_id: CSHARP_FROM_SQL_RAW_001
+name: EF Core raw SQL
+category: ORM migration risk
+severity: high
+risk_level: MIGHT_BREAK
+pattern: 'FromSqlRaw|ExecuteSqlRaw'
+match_type: regex
+source_dialect: csharp
+explanation: EF Core raw SQL can embed MySQL-only syntax that must be reviewed during PostgreSQL migration.
+postgres_fix: "Rewrite raw SQL for PostgreSQL or replace with LINQ when possible."
+base_score: 58
+confidence: 0.9
+references:
+  - https://learn.microsoft.com/ef/core/querying/sql-queries
+test_fixtures:
+  - name: positive_example
+    input: 'context.Customers.FromSqlRaw("SELECT * FROM customer LIMIT 20, 10")'
+    expected_finding: true
+  - name: negative_example
+    input: "context.Customers.Where(c => c.Active)"
+    expected_finding: false

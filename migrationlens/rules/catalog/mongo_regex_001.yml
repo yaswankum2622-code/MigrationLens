@@ -1,0 +1,21 @@
+rule_id: MONGO_REGEX_001
+name: MongoDB regex query
+category: Search/indexing migration risk
+severity: medium
+risk_level: REVIEW_REQUIRED
+pattern: "$regex"
+match_type: contains
+source_dialect: mongodb
+explanation: MongoDB regex filters may not map to indexed PostgreSQL predicates without trigram, text search, or redesigned search.
+postgres_fix: "Review pg_trgm, full-text search, or normalized search columns."
+base_score: 46
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/textsearch.html
+test_fixtures:
+  - name: positive_example
+    input: '{"name": {"$regex": "^Ann"}}'
+    expected_finding: true
+  - name: negative_example
+    input: '{"name": "Ann"}'
+    expected_finding: false

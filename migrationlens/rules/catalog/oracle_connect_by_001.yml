@@ -1,0 +1,21 @@
+rule_id: ORACLE_CONNECT_BY_001
+name: Oracle hierarchical query
+category: Oracle SQL dialect incompatibility
+severity: critical
+risk_level: WILL_BREAK
+pattern: '\b(CONNECT\s+BY|START\s+WITH)\b'
+match_type: regex
+source_dialect: oracle
+explanation: Oracle CONNECT BY / START WITH hierarchical queries require recursive CTE rewrites in PostgreSQL.
+postgres_fix: "Rewrite as WITH RECURSIVE using explicit parent-child join criteria."
+base_score: 82
+confidence: 0.95
+references:
+  - https://www.postgresql.org/docs/current/queries-with.html
+test_fixtures:
+  - name: positive_example
+    input: "START WITH manager_id = 1 CONNECT BY PRIOR employee_id = manager_id"
+    expected_finding: true
+  - name: negative_example
+    input: "WITH RECURSIVE org AS (SELECT * FROM employees)"
+    expected_finding: false

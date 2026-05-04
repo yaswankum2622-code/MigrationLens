@@ -1,0 +1,21 @@
+rule_id: MONGO_UNWIND_001
+name: MongoDB unwind stage
+category: MongoDB array redesign risk
+severity: medium
+risk_level: REVIEW_REQUIRED
+pattern: "$unwind"
+match_type: contains
+source_dialect: mongodb
+explanation: MongoDB $unwind flattens arrays and should be reviewed for JSONB array expansion or child-table normalization.
+postgres_fix: "Use jsonb_array_elements or normalize the array into a related table."
+base_score: 48
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/functions-json.html
+test_fixtures:
+  - name: positive_example
+    input: '{"$unwind": "$genres"}'
+    expected_finding: true
+  - name: negative_example
+    input: '{"$project": {"genres": 1}}'
+    expected_finding: false

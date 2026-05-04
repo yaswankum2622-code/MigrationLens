@@ -1,0 +1,20 @@
+rule_id: MYSQL_PROC_002
+name: MySQL procedure body migration
+category: Stored procedure risk
+severity: high
+risk_level: REVIEW_REQUIRED
+pattern: "CREATE\\s+PROCEDURE|DELIMITER\\s+//"
+match_type: regex
+explanation: MySQL procedure bodies use syntax, delimiters, variables, and control flow that require explicit PL/pgSQL migration review.
+postgres_fix: "Rewrite the procedure body as PL/pgSQL and validate behavior with migration tests."
+base_score: 72
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/plpgsql.html
+test_fixtures:
+  - name: positive_example
+    input: "DELIMITER // CREATE PROCEDURE rewards.recalculate() BEGIN SELECT NOW(); END // DELIMITER ;"
+    expected_finding: true
+  - name: negative_example
+    input: "CREATE FUNCTION rewards_recalculate() RETURNS void LANGUAGE plpgsql AS $$ BEGIN RETURN; END $$;"
+    expected_finding: false

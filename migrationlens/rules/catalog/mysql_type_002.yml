@@ -1,0 +1,20 @@
+rule_id: MYSQL_TYPE_002
+name: MySQL ENUM mapping
+category: Data type mismatch
+severity: high
+risk_level: MIGHT_BREAK
+pattern: "\\bENUM\\s*\\("
+match_type: regex
+explanation: MySQL inline ENUM definitions need an explicit PostgreSQL enum type, check constraint, or lookup table migration decision.
+postgres_fix: "CREATE TYPE order_status AS ENUM ('new', 'paid', 'shipped', 'cancelled')"
+base_score: 64
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/datatype-enum.html
+test_fixtures:
+  - name: positive_example
+    input: "status ENUM('new','paid','shipped') NOT NULL"
+    expected_finding: true
+  - name: negative_example
+    input: "status order_status NOT NULL"
+    expected_finding: false

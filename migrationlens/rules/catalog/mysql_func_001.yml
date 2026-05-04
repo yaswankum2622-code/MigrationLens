@@ -1,0 +1,20 @@
+rule_id: MYSQL_FUNC_001
+name: MySQL IFNULL function
+category: Unsupported function
+severity: high
+risk_level: MIGHT_BREAK
+pattern: IFNULL
+match_type: contains
+explanation: IFNULL is MySQL-specific. PostgreSQL supports the standard COALESCE expression for null fallback behavior.
+postgres_fix: "COALESCE(customer.email, 'unknown')"
+base_score: 63
+confidence: 0.94
+references:
+  - https://www.postgresql.org/docs/current/functions-conditional.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT IFNULL(customer.email, 'unknown') FROM customer"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT COALESCE(customer.email, 'unknown') FROM customer"
+    expected_finding: false

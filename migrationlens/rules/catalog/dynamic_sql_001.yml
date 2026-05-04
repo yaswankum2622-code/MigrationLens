@@ -1,0 +1,20 @@
+rule_id: DYNAMIC_SQL_001
+name: Dynamic SQL construction
+category: Dynamic SQL risk
+severity: medium
+risk_level: REVIEW_REQUIRED
+pattern: dynamic_sql
+match_type: dynamic_sql
+explanation: Dynamic SQL assembled at runtime can hide dialect-specific syntax and increases migration review risk.
+postgres_fix: "Use parameterized SQL and add migration tests for the generated query."
+base_score: 48
+confidence: 0.8
+references:
+  - https://owasp.org/www-community/attacks/SQL_Injection
+test_fixtures:
+  - name: positive_example
+    input: "f\"SELECT * FROM customer WHERE id = {customer_id}\""
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT * FROM customer WHERE id = %s"
+    expected_finding: false

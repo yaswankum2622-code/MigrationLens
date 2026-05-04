@@ -1,0 +1,20 @@
+rule_id: MYSQL_CONN_001
+name: MySQL connection URL
+category: Connection URL
+severity: critical
+risk_level: WILL_BREAK
+pattern: "mysql(\\+pymysql)?://"
+match_type: connection_url
+explanation: The application is configured to connect through a MySQL driver URL, so it will not connect to PostgreSQL after cutover.
+postgres_fix: "postgresql+psycopg2://user:password@host:5432/database"
+base_score: 92
+confidence: 0.98
+references:
+  - https://docs.sqlalchemy.org/en/20/core/engines.html
+test_fixtures:
+  - name: positive_example
+    input: "mysql+pymysql://user:password@localhost:3306/sakila"
+    expected_finding: true
+  - name: negative_example
+    input: "postgresql+psycopg2://user:password@localhost:5432/app"
+    expected_finding: false

@@ -1,0 +1,21 @@
+rule_id: NODE_MYSQL_DIALECT_001
+name: Node MySQL dialect config
+category: ORM migration risk
+severity: high
+risk_level: MIGHT_BREAK
+pattern: 'dialect\s*:\s*[''"]mysql'
+match_type: regex
+source_dialect: node
+explanation: Node ORM configuration pinned to the MySQL dialect must be changed and tested for PostgreSQL SQL generation.
+postgres_fix: "Set dialect/provider to PostgreSQL and review generated migrations."
+base_score: 62
+confidence: 0.9
+references:
+  - https://sequelize.org/docs/v6/getting-started/
+test_fixtures:
+  - name: positive_example
+    input: "new Sequelize(db, user, pass, { dialect: 'mysql' })"
+    expected_finding: true
+  - name: negative_example
+    input: "new Sequelize(db, user, pass, { dialect: 'postgres' })"
+    expected_finding: false

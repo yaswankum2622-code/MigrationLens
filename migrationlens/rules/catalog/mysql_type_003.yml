@@ -1,0 +1,20 @@
+rule_id: MYSQL_TYPE_003
+name: MySQL UNSIGNED integer usage
+category: Data type mismatch
+severity: high
+risk_level: MIGHT_BREAK
+pattern: "\\bUNSIGNED\\b"
+match_type: regex
+explanation: PostgreSQL does not support unsigned integer types; range checks or wider integer types are usually required.
+postgres_fix: "customer_id bigint CHECK (customer_id >= 0)"
+base_score: 63
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/datatype-numeric.html
+test_fixtures:
+  - name: positive_example
+    input: "customer_id INT UNSIGNED NOT NULL"
+    expected_finding: true
+  - name: negative_example
+    input: "customer_id bigint CHECK (customer_id >= 0)"
+    expected_finding: false

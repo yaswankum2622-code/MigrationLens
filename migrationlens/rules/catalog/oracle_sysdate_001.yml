@@ -1,0 +1,21 @@
+rule_id: ORACLE_SYSDATE_001
+name: Oracle SYSDATE behavior
+category: Date/time behavior risk
+severity: medium
+risk_level: REVIEW_REQUIRED
+pattern: '\bSYSDATE\b'
+match_type: regex
+source_dialect: oracle
+explanation: Oracle SYSDATE timestamp behavior and timezone assumptions should be reviewed before mapping to PostgreSQL.
+postgres_fix: "Use CURRENT_TIMESTAMP, clock_timestamp(), or transaction_timestamp() based on timing semantics."
+base_score: 42
+confidence: 0.85
+references:
+  - https://www.postgresql.org/docs/current/functions-datetime.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT SYSDATE FROM DUAL"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT CURRENT_TIMESTAMP"
+    expected_finding: false

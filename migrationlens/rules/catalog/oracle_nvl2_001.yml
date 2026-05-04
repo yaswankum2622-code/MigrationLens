@@ -1,0 +1,21 @@
+rule_id: ORACLE_NVL2_001
+name: Oracle NVL2 function
+category: Unsupported function
+severity: medium
+risk_level: MIGHT_BREAK
+pattern: '\bNVL2\s*\('
+match_type: regex
+source_dialect: oracle
+explanation: Oracle NVL2 needs an explicit CASE expression or equivalent PostgreSQL conditional expression.
+postgres_fix: "CASE WHEN value IS NOT NULL THEN if_not_null ELSE if_null END"
+base_score: 50
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/functions-conditional.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT NVL2(commission, 'Y', 'N') FROM employees"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT CASE WHEN commission IS NOT NULL THEN 'Y' ELSE 'N' END FROM employees"
+    expected_finding: false

@@ -1,0 +1,20 @@
+rule_id: MYSQL_FUNC_004
+name: MySQL DATE_FORMAT function
+category: Date/time behavior risk
+severity: high
+risk_level: MIGHT_BREAK
+pattern: DATE_FORMAT
+match_type: contains
+explanation: DATE_FORMAT uses MySQL format tokens. PostgreSQL uses to_char with different formatting tokens.
+postgres_fix: "to_char(payment.payment_date, 'YYYY-MM-DD')"
+base_score: 66
+confidence: 0.92
+references:
+  - https://www.postgresql.org/docs/current/functions-formatting.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT DATE_FORMAT(payment_date, '%Y-%m-%d') FROM payment"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT to_char(payment_date, 'YYYY-MM-DD') FROM payment"
+    expected_finding: false

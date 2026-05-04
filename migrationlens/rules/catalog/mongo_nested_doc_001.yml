@@ -1,0 +1,21 @@
+rule_id: MONGO_NESTED_DOC_001
+name: MongoDB nested document
+category: MongoDB JSON/relational modeling risk
+severity: medium
+risk_level: REVIEW_REQUIRED
+pattern: '"\w+"\s*:\s*\{'
+match_type: regex
+source_dialect: mongodb
+explanation: Nested MongoDB documents require an explicit choice between JSONB storage and normalized relational tables.
+postgres_fix: "Model nested documents as JSONB or normalized tables with foreign keys based on query patterns."
+base_score: 42
+confidence: 0.8
+references:
+  - https://www.postgresql.org/docs/current/datatype-json.html
+test_fixtures:
+  - name: positive_example
+    input: '{"profile": {"city": "Pune"}}'
+    expected_finding: true
+  - name: negative_example
+    input: '{"city": "Pune"}'
+    expected_finding: false

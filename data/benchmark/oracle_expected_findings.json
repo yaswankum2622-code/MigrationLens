@@ -1,0 +1,17 @@
+{
+  "expected_findings": [
+    {"rule_id": "ORACLE_CONNECT_BY_001", "file_contains": "hr_service.py", "pattern_contains": "START WITH manager_id", "expected_severity": "critical", "expected_risk_level": "WILL_BREAK"},
+    {"rule_id": "ORACLE_CONNECT_BY_001", "file_contains": "hr_service.py", "pattern_contains": "CONNECT BY PRIOR", "expected_severity": "critical", "expected_risk_level": "WILL_BREAK"},
+    {"rule_id": "ORACLE_MERGE_001", "file_contains": "hr_service.py", "pattern_contains": "MERGE INTO payroll", "expected_severity": "medium", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "ORACLE_NVL_001", "file_contains": "hr_service.py", "pattern_contains": "NVL(bonus, 0)", "expected_severity": "medium", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "ORACLE_DECODE_001", "file_contains": "hr_service.py", "pattern_contains": "DECODE(b.bonus", "expected_severity": "medium", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "ORACLE_DUAL_001", "file_contains": "hr_service.py", "pattern_contains": "SELECT ROWNUM, SYSDATE FROM DUAL", "expected_severity": "low", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "ORACLE_ROWNUM_001", "file_contains": "hr_service.py", "pattern_contains": "SELECT ROWNUM, SYSDATE FROM DUAL", "expected_severity": "high", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "ORACLE_SYSDATE_001", "file_contains": "hr_service.py", "pattern_contains": "SELECT ROWNUM, SYSDATE FROM DUAL", "expected_severity": "medium", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "ORACLE_OUTER_JOIN_001", "file_contains": "hr_service.py", "pattern_contains": "department_id(+)", "expected_severity": "high", "expected_risk_level": "WILL_BREAK"},
+    {"rule_id": "ORACLE_DUAL_001", "file_contains": "hr_service.py", "pattern_contains": "employee_seq.NEXTVAL FROM DUAL", "expected_severity": "low", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "ORACLE_SEQUENCE_001", "file_contains": "hr_service.py", "pattern_contains": "employee_seq.NEXTVAL", "expected_severity": "medium", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "ORACLE_NVL2_001", "file_contains": "hr_service.py", "pattern_contains": "NVL2(commission_pct", "expected_severity": "medium", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "ORACLE_PLSQL_001", "file_contains": "hr_service.py", "pattern_contains": "CREATE OR REPLACE PROCEDURE", "expected_severity": "medium", "expected_risk_level": "REVIEW_REQUIRED"}
+  ]
+}

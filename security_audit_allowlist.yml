@@ -1,0 +1,6 @@
+allowed_classifications:
+  - ENV_VAR_NAME_ONLY
+  - DOC_EXAMPLE
+  - TEST_FIXTURE
+  - GENERATED_MASKED_OUTPUT
+  - SAFE_PLACEHOLDER

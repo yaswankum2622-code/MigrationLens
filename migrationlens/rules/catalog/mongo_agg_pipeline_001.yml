@@ -1,0 +1,21 @@
+rule_id: MONGO_AGG_PIPELINE_001
+name: MongoDB aggregation pipeline
+category: MongoDB aggregation redesign risk
+severity: high
+risk_level: MIGHT_BREAK
+pattern: '\.aggregate\s*\(|pipeline\s*='
+match_type: regex
+source_dialect: mongodb
+explanation: MongoDB aggregation pipelines often combine filtering, reshaping, joining, and grouping that need SQL query or materialized-view design.
+postgres_fix: "Translate pipeline stages into SQL CTEs, joins, GROUP BY, JSONB operations, or materialized views."
+base_score: 58
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/queries-with.html
+test_fixtures:
+  - name: positive_example
+    input: "pipeline = [{'$match': {'active': True}}]"
+    expected_finding: true
+  - name: negative_example
+    input: "query = {'active': True}"
+    expected_finding: false

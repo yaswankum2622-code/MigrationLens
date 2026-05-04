@@ -1,0 +1,20 @@
+rule_id: MYSQL_TABLE_001
+name: MySQL charset table option
+category: MySQL table option
+severity: medium
+risk_level: MIGHT_BREAK
+pattern: mysql_charset
+match_type: table_option
+explanation: mysql_charset is a MySQL-only SQLAlchemy table option and is ignored or invalid for PostgreSQL DDL.
+postgres_fix: "Remove mysql_charset and rely on the PostgreSQL database encoding."
+base_score: 45
+confidence: 0.9
+references:
+  - https://docs.sqlalchemy.org/en/20/core/metadata.html
+test_fixtures:
+  - name: positive_example
+    input: "mysql_charset='utf8mb4'"
+    expected_finding: true
+  - name: negative_example
+    input: "schema='public'"
+    expected_finding: false

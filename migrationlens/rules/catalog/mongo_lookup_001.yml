@@ -1,0 +1,21 @@
+rule_id: MONGO_LOOKUP_001
+name: MongoDB lookup aggregation
+category: MongoDB relational redesign risk
+severity: high
+risk_level: MIGHT_BREAK
+pattern: "$lookup"
+match_type: contains
+source_dialect: mongodb
+explanation: MongoDB $lookup joins embedded or referenced documents and needs explicit relational modeling in PostgreSQL.
+postgres_fix: "Model joined collections as foreign keys or join tables, then rewrite as SQL JOINs."
+base_score: 60
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/queries-table-expressions.html
+test_fixtures:
+  - name: positive_example
+    input: '{"$lookup": {"from": "movies", "localField": "movie_id"}}'
+    expected_finding: true
+  - name: negative_example
+    input: '{"$match": {"title": "A"}}'
+    expected_finding: false

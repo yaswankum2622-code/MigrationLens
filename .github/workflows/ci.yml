@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+  actions: read
+  security-events: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: Run security release gate
+        run: python -m migrationlens.security.redactor --audit . --release-gate
+
+      - name: Run rule fixtures
+        run: python -m migrationlens.rules.fixtures
+
+      - name: Run schema-aware demo scan
+        run: python -m migrationlens.cli scan --code-path data/demo_sakila/app --schema-file data/demo_sakila/schema/sakila-schema.sql --out-dir reports --validation-mode sqlglot
+
+      - name: Run benchmark
+        run: python -m migrationlens.benchmark --code-path data/demo_sakila/app --expected data/benchmark/expected_findings.json --out reports/benchmark_latest.md
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always() && hashFiles('reports/migrationlens.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: reports/migrationlens.sarif
+        continue-on-error: true
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: migrationlens-reports
+          path: reports/

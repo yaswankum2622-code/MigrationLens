@@ -1,0 +1,21 @@
+rule_id: MONGO_TEXT_SEARCH_001
+name: MongoDB text search
+category: Search/indexing migration risk
+severity: medium
+risk_level: REVIEW_REQUIRED
+pattern: "$text"
+match_type: contains
+source_dialect: mongodb
+explanation: MongoDB text search and indexes need explicit translation to PostgreSQL full-text search, trigram search, or external search.
+postgres_fix: "Use tsvector/tsquery, pg_trgm, or a search service depending on ranking and language needs."
+base_score: 48
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/textsearch.html
+test_fixtures:
+  - name: positive_example
+    input: '{"$text": {"$search": "space adventure"}}'
+    expected_finding: true
+  - name: negative_example
+    input: '{"title": "space adventure"}'
+    expected_finding: false

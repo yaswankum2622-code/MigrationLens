@@ -1,0 +1,20 @@
+rule_id: MYSQL_ORM_SQLA_002
+name: SQLAlchemy MySQL dialect import
+category: ORM migration risk
+severity: high
+risk_level: MIGHT_BREAK
+pattern: sqlalchemy.dialects.mysql
+match_type: import_statement
+explanation: MySQL dialect-specific SQLAlchemy types can encode MySQL-only behavior and DDL.
+postgres_fix: "Replace MySQL dialect imports with portable SQLAlchemy types or PostgreSQL dialect types."
+base_score: 62
+confidence: 0.9
+references:
+  - https://docs.sqlalchemy.org/en/20/dialects/postgresql.html
+test_fixtures:
+  - name: positive_example
+    input: "from sqlalchemy.dialects.mysql import INTEGER, TINYINT"
+    expected_finding: true
+  - name: negative_example
+    input: "from sqlalchemy.dialects.postgresql import JSONB"
+    expected_finding: false

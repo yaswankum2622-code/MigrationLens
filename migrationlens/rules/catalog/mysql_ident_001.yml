@@ -1,0 +1,20 @@
+rule_id: MYSQL_IDENT_001
+name: MySQL backtick identifiers
+category: Identifier quoting issue
+severity: high
+risk_level: MIGHT_BREAK
+pattern: "`[^`]+`"
+match_type: regex
+explanation: Backtick-quoted identifiers are MySQL-specific and fail in PostgreSQL unless rewritten.
+postgres_fix: "\"orders\""
+base_score: 68
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/sql-syntax-lexical.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT * FROM `orders`"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT * FROM orders"
+    expected_finding: false

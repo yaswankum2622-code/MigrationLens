@@ -1,0 +1,16 @@
+{
+  "expected_findings": [
+    {"rule_id": "JAVA_JDBC_URL_001", "file_contains": "CustomerRepository.java", "pattern_contains": "jdbc:mysql://localhost", "expected_severity": "critical", "expected_risk_level": "WILL_BREAK"},
+    {"rule_id": "MYSQL_CONN_001", "file_contains": "CustomerRepository.java", "pattern_contains": "jdbc:mysql://localhost", "expected_severity": "critical", "expected_risk_level": "WILL_BREAK"},
+    {"rule_id": "JAVA_HIBERNATE_DIALECT_001", "file_contains": "CustomerRepository.java", "pattern_contains": "MySQL8Dialect", "expected_severity": "medium", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "JAVA_NATIVE_QUERY_001", "file_contains": "CustomerRepository.java", "pattern_contains": "createNativeQuery(", "expected_severity": "medium", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "MYSQL_JSON_001", "file_contains": "CustomerRepository.java", "pattern_contains": "JSON_EXTRACT", "expected_severity": "critical", "expected_risk_level": "WILL_BREAK"},
+    {"rule_id": "MYSQL_LIMIT_001", "file_contains": "CustomerRepository.java", "pattern_contains": "LIMIT 20, 10", "expected_severity": "critical", "expected_risk_level": "WILL_BREAK"},
+    {"rule_id": "JAVA_NATIVE_QUERY_001", "file_contains": "CustomerRepository.java", "pattern_contains": "createNativeQuery(", "expected_severity": "medium", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "MYSQL_AGG_001", "file_contains": "CustomerRepository.java", "pattern_contains": "GROUP_CONCAT", "expected_severity": "critical", "expected_risk_level": "WILL_BREAK"},
+    {"rule_id": "JAVA_NATIVE_QUERY_001", "file_contains": "CustomerRepository.java", "pattern_contains": "`orders`", "expected_severity": "medium", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "MYSQL_IDENT_001", "file_contains": "CustomerRepository.java", "pattern_contains": "`orders`", "expected_severity": "high", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "JAVA_NATIVE_QUERY_001", "file_contains": "CustomerRepository.java", "pattern_contains": "CALL rewards.calculate_tier", "expected_severity": "medium", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "MYSQL_PROC_001", "file_contains": "CustomerRepository.java", "pattern_contains": "CALL rewards.calculate_tier", "expected_severity": "high", "expected_risk_level": "MIGHT_BREAK"}
+  ]
+}

@@ -1,0 +1,20 @@
+rule_id: MYSQL_TABLE_002
+name: MySQL engine table option
+category: MySQL table option
+severity: medium
+risk_level: MIGHT_BREAK
+pattern: mysql_engine
+match_type: table_option
+explanation: mysql_engine is specific to MySQL storage engines and has no PostgreSQL equivalent.
+postgres_fix: "Remove mysql_engine from SQLAlchemy table options."
+base_score: 45
+confidence: 0.9
+references:
+  - https://docs.sqlalchemy.org/en/20/core/metadata.html
+test_fixtures:
+  - name: positive_example
+    input: "mysql_engine='InnoDB'"
+    expected_finding: true
+  - name: negative_example
+    input: "postgresql_partition_by='RANGE (created_at)'"
+    expected_finding: false

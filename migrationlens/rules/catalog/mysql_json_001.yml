@@ -1,0 +1,20 @@
+rule_id: MYSQL_JSON_001
+name: MySQL JSON_EXTRACT usage
+category: JSON function mismatch
+severity: critical
+risk_level: WILL_BREAK
+pattern: JSON_EXTRACT
+match_type: contains
+explanation: MySQL JSON_EXTRACT returns JSON values and uses path syntax that does not directly map to PostgreSQL JSONB operators.
+postgres_fix: "customer.profile ->> 'city'"
+base_score: 90
+confidence: 0.95
+references:
+  - https://www.postgresql.org/docs/current/functions-json.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT JSON_EXTRACT(customer.profile, '$.city') FROM customer"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT customer.profile ->> 'city' FROM customer"
+    expected_finding: false

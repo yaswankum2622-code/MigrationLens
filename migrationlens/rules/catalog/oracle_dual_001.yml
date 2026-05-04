@@ -1,0 +1,21 @@
+rule_id: ORACLE_DUAL_001
+name: Oracle DUAL table
+category: Oracle SQL dialect incompatibility
+severity: low
+risk_level: REVIEW_REQUIRED
+pattern: '\bDUAL\b'
+match_type: regex
+source_dialect: oracle
+explanation: Oracle DUAL is unnecessary in PostgreSQL for scalar SELECT expressions.
+postgres_fix: "Remove FROM DUAL for scalar SELECT statements."
+base_score: 28
+confidence: 0.85
+references:
+  - https://www.postgresql.org/docs/current/sql-select.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT SYSDATE FROM DUAL"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT CURRENT_TIMESTAMP"
+    expected_finding: false

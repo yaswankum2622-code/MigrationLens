@@ -1,0 +1,20 @@
+rule_id: MYSQL_CASE_001
+name: Mixed-case quoted identifier
+category: Case sensitivity
+severity: medium
+risk_level: MIGHT_BREAK
+pattern: "\"[A-Z][A-Za-z0-9_]*\""
+match_type: regex
+explanation: Quoted mixed-case identifiers remain case-sensitive in PostgreSQL and often break code expecting case-insensitive lookup.
+postgres_fix: "Use unquoted lowercase identifiers such as customer_profile."
+base_score: 42
+confidence: 0.85
+references:
+  - https://www.postgresql.org/docs/current/sql-syntax-lexical.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT \"CustomerProfile\" FROM customer"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT customer_profile FROM customer"
+    expected_finding: false

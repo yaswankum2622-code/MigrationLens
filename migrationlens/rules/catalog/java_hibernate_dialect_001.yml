@@ -1,0 +1,21 @@
+rule_id: JAVA_HIBERNATE_DIALECT_001
+name: Hibernate MySQL dialect
+category: ORM migration risk
+severity: high
+risk_level: MIGHT_BREAK
+pattern: 'MySQL(?:5|8)?Dialect'
+match_type: regex
+source_dialect: java
+explanation: Hibernate MySQL dialect configuration changes generated SQL and type mappings during PostgreSQL migration.
+postgres_fix: "Use the PostgreSQL Hibernate dialect and review generated SQL migrations."
+base_score: 62
+confidence: 0.9
+references:
+  - https://hibernate.org/orm/documentation/
+test_fixtures:
+  - name: positive_example
+    input: "spring.jpa.database-platform=org.hibernate.dialect.MySQL8Dialect"
+    expected_finding: true
+  - name: negative_example
+    input: "spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect"
+    expected_finding: false

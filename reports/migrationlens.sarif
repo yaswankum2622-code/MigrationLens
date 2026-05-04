@@ -1,0 +1,1578 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "MigrationLens",
+          "informationUri": "https://github.com/migrationlens/migrationlens",
+          "rules": [
+            {
+              "id": "MYSQL_CONN_001",
+              "name": "Connection URL",
+              "shortDescription": {
+                "text": "MySQL connection URL: Connection URL"
+              },
+              "fullDescription": {
+                "text": "The application is configured to connect through a MySQL driver URL, so it will not connect to PostgreSQL after cutover."
+              },
+              "properties": {
+                "category": "Connection URL",
+                "severity": "critical"
+              }
+            },
+            {
+              "id": "MYSQL_ORM_SQLA_002",
+              "name": "ORM migration risk",
+              "shortDescription": {
+                "text": "SQLAlchemy MySQL dialect import: ORM migration risk"
+              },
+              "fullDescription": {
+                "text": "MySQL dialect-specific SQLAlchemy types can encode MySQL-only behavior and DDL."
+              },
+              "properties": {
+                "category": "ORM migration risk",
+                "severity": "high"
+              }
+            },
+            {
+              "id": "MYSQL_ORM_SQLA_003",
+              "name": "ORM migration risk",
+              "shortDescription": {
+                "text": "SQLAlchemy mysql.TINYINT usage: ORM migration risk"
+              },
+              "fullDescription": {
+                "text": "SQLAlchemy MySQL TINYINT usage often encodes boolean or tiny integer assumptions that should be mapped to Boolean or SmallInteger."
+              },
+              "properties": {
+                "category": "ORM migration risk",
+                "severity": "medium"
+              }
+            },
+            {
+              "id": "MYSQL_ORM_SQLA_004",
+              "name": "ORM migration risk",
+              "shortDescription": {
+                "text": "SQLAlchemy MySQL large text/blob types: ORM migration risk"
+              },
+              "fullDescription": {
+                "text": "MySQL MEDIUMTEXT and LONGBLOB are dialect-specific SQLAlchemy types; PostgreSQL generally uses Text and LargeBinary/bytea."
+              },
+              "properties": {
+                "category": "ORM migration risk",
+                "severity": "medium"
+              }
+            },
+            {
+              "id": "MYSQL_TABLE_001",
+              "name": "MySQL table option",
+              "shortDescription": {
+                "text": "MySQL charset table option: MySQL table option"
+              },
+              "fullDescription": {
+                "text": "mysql_charset is a MySQL-only SQLAlchemy table option and is ignored or invalid for PostgreSQL DDL."
+              },
+              "properties": {
+                "category": "MySQL table option",
+                "severity": "medium"
+              }
+            },
+            {
+              "id": "MYSQL_TABLE_002",
+              "name": "MySQL table option",
+              "shortDescription": {
+                "text": "MySQL engine table option: MySQL table option"
+              },
+              "fullDescription": {
+                "text": "mysql_engine is specific to MySQL storage engines and has no PostgreSQL equivalent."
+              },
+              "properties": {
+                "category": "MySQL table option",
+                "severity": "medium"
+              }
+            },
+            {
+              "id": "MYSQL_AGG_001",
+              "name": "Unsupported function",
+              "shortDescription": {
+                "text": "MySQL GROUP_CONCAT aggregate: Unsupported function"
+              },
+              "fullDescription": {
+                "text": "GROUP_CONCAT is MySQL-specific. PostgreSQL uses string_agg for string aggregation."
+              },
+              "properties": {
+                "category": "Unsupported function",
+                "severity": "critical"
+              }
+            },
+            {
+              "id": "MYSQL_ORM_SQLA_001",
+              "name": "ORM migration risk",
+              "shortDescription": {
+                "text": "SQLAlchemy func.group_concat: ORM migration risk"
+              },
+              "fullDescription": {
+                "text": "SQLAlchemy will emit MySQL GROUP_CONCAT from func.group_concat; PostgreSQL expects string_agg."
+              },
+              "properties": {
+                "category": "ORM migration risk",
+                "severity": "critical"
+              }
+            },
+            {
+              "id": "MYSQL_PROC_001",
+              "name": "Stored procedure risk",
+              "shortDescription": {
+                "text": "MySQL stored procedure call: Stored procedure risk"
+              },
+              "fullDescription": {
+                "text": "Stored procedure calls often rely on MySQL procedure syntax, transaction behavior, and routine bodies that need PL/pgSQL review."
+              },
+              "properties": {
+                "category": "Stored procedure risk",
+                "severity": "high"
+              }
+            },
+            {
+              "id": "MYSQL_FUNC_004",
+              "name": "Date/time behavior risk",
+              "shortDescription": {
+                "text": "MySQL DATE_FORMAT function: Date/time behavior risk"
+              },
+              "fullDescription": {
+                "text": "DATE_FORMAT uses MySQL format tokens. PostgreSQL uses to_char with different formatting tokens."
+              },
+              "properties": {
+                "category": "Date/time behavior risk",
+                "severity": "high"
+              }
+            },
+            {
+              "id": "MYSQL_TIME_002",
+              "name": "Date/time behavior risk",
+              "shortDescription": {
+                "text": "MySQL NOW and SYSDATE behavior: Date/time behavior risk"
+              },
+              "fullDescription": {
+                "text": "MySQL NOW and SYSDATE can differ in evaluation timing and timezone assumptions; PostgreSQL timestamp functions should be reviewed."
+              },
+              "properties": {
+                "category": "Date/time behavior risk",
+                "severity": "medium"
+              }
+            },
+            {
+              "id": "MYSQL_JSON_001",
+              "name": "JSON function mismatch",
+              "shortDescription": {
+                "text": "MySQL JSON_EXTRACT usage: JSON function mismatch"
+              },
+              "fullDescription": {
+                "text": "MySQL JSON_EXTRACT returns JSON values and uses path syntax that does not directly map to PostgreSQL JSONB operators."
+              },
+              "properties": {
+                "category": "JSON function mismatch",
+                "severity": "critical"
+              }
+            },
+            {
+              "id": "MYSQL_LIMIT_001",
+              "name": "Pagination syntax issue",
+              "shortDescription": {
+                "text": "MySQL LIMIT offset,count syntax: Pagination syntax issue"
+              },
+              "fullDescription": {
+                "text": "MySQL accepts LIMIT offset,count, while PostgreSQL expects LIMIT count OFFSET offset."
+              },
+              "properties": {
+                "category": "Pagination syntax issue",
+                "severity": "critical"
+              }
+            },
+            {
+              "id": "MYSQL_IDENT_001",
+              "name": "Identifier quoting issue",
+              "shortDescription": {
+                "text": "MySQL backtick identifiers: Identifier quoting issue"
+              },
+              "fullDescription": {
+                "text": "Backtick-quoted identifiers are MySQL-specific and fail in PostgreSQL unless rewritten."
+              },
+              "properties": {
+                "category": "Identifier quoting issue",
+                "severity": "high"
+              }
+            },
+            {
+              "id": "MYSQL_DATE_001",
+              "name": "Date/time behavior risk",
+              "shortDescription": {
+                "text": "MySQL zero date literal: Date/time behavior risk"
+              },
+              "fullDescription": {
+                "text": "MySQL can store zero dates in permissive modes, but PostgreSQL rejects invalid date literals."
+              },
+              "properties": {
+                "category": "Date/time behavior risk",
+                "severity": "critical"
+              }
+            },
+            {
+              "id": "MYSQL_JSON_002",
+              "name": "JSON function mismatch",
+              "shortDescription": {
+                "text": "MySQL JSON_UNQUOTE usage: JSON function mismatch"
+              },
+              "fullDescription": {
+                "text": "JSON_UNQUOTE is MySQL-specific JSON text extraction behavior; PostgreSQL usually uses ->> or"
+              },
+              "properties": {
+                "category": "JSON function mismatch",
+                "severity": "high"
+              }
+            },
+            {
+              "id": "MYSQL_JSON_003",
+              "name": "JSON function mismatch",
+              "shortDescription": {
+                "text": "MySQL JSON_CONTAINS usage: JSON function mismatch"
+              },
+              "fullDescription": {
+                "text": "JSON_CONTAINS is MySQL-specific; PostgreSQL JSONB containment uses the @> operator with jsonb values."
+              },
+              "properties": {
+                "category": "JSON function mismatch",
+                "severity": "high"
+              }
+            },
+            {
+              "id": "MYSQL_FUNC_001",
+              "name": "Unsupported function",
+              "shortDescription": {
+                "text": "MySQL IFNULL function: Unsupported function"
+              },
+              "fullDescription": {
+                "text": "IFNULL is MySQL-specific. PostgreSQL supports the standard COALESCE expression for null fallback behavior."
+              },
+              "properties": {
+                "category": "Unsupported function",
+                "severity": "high"
+              }
+            },
+            {
+              "id": "MYSQL_FUNC_002",
+              "name": "Unsupported function",
+              "shortDescription": {
+                "text": "MySQL CONCAT_WS function: Unsupported function"
+              },
+              "fullDescription": {
+                "text": "CONCAT_WS exists in PostgreSQL, but separator, null handling, and type coercion should be reviewed during migration."
+              },
+              "properties": {
+                "category": "Unsupported function",
+                "severity": "medium"
+              }
+            },
+            {
+              "id": "DYNAMIC_SQL_001",
+              "name": "Dynamic SQL risk",
+              "shortDescription": {
+                "text": "Dynamic SQL construction: Dynamic SQL risk"
+              },
+              "fullDescription": {
+                "text": "Dynamic SQL assembled at runtime can hide dialect-specific syntax and increases migration review risk."
+              },
+              "properties": {
+                "category": "Dynamic SQL risk",
+                "severity": "high"
+              }
+            },
+            {
+              "id": "MYSQL_TYPE_001",
+              "name": "Data type mismatch",
+              "shortDescription": {
+                "text": "MySQL TINYINT boolean mapping: Data type mismatch"
+              },
+              "fullDescription": {
+                "text": "MySQL TINYINT(1) is often used as a boolean convention, while PostgreSQL has a native boolean type."
+              },
+              "properties": {
+                "category": "Data type mismatch",
+                "severity": "high"
+              }
+            },
+            {
+              "id": "MYSQL_TYPE_002",
+              "name": "Data type mismatch",
+              "shortDescription": {
+                "text": "MySQL ENUM mapping: Data type mismatch"
+              },
+              "fullDescription": {
+                "text": "MySQL inline ENUM definitions need an explicit PostgreSQL enum type, check constraint, or lookup table migration decision."
+              },
+              "properties": {
+                "category": "Data type mismatch",
+                "severity": "high"
+              }
+            },
+            {
+              "id": "MYSQL_TYPE_003",
+              "name": "Data type mismatch",
+              "shortDescription": {
+                "text": "MySQL UNSIGNED integer usage: Data type mismatch"
+              },
+              "fullDescription": {
+                "text": "PostgreSQL does not support unsigned integer types; range checks or wider integer types are usually required."
+              },
+              "properties": {
+                "category": "Data type mismatch",
+                "severity": "high"
+              }
+            },
+            {
+              "id": "MYSQL_PROC_002",
+              "name": "Stored procedure risk",
+              "shortDescription": {
+                "text": "MySQL procedure body migration: Stored procedure risk"
+              },
+              "fullDescription": {
+                "text": "MySQL procedure bodies use syntax, delimiters, variables, and control flow that require explicit PL/pgSQL migration review."
+              },
+              "properties": {
+                "category": "Stored procedure risk",
+                "severity": "high"
+              }
+            },
+            {
+              "id": "MYSQL_FUNC_003",
+              "name": "Unsupported function",
+              "shortDescription": {
+                "text": "MySQL FIND_IN_SET function: Unsupported function"
+              },
+              "fullDescription": {
+                "text": "FIND_IN_SET is MySQL-specific and usually indicates comma-separated values that need array, join table, or string_to_array handling in PostgreSQL."
+              },
+              "properties": {
+                "category": "Unsupported function",
+                "severity": "critical"
+              }
+            },
+            {
+              "id": "MYSQL_PAGINATION_002",
+              "name": "Pagination syntax issue",
+              "shortDescription": {
+                "text": "MySQL SQL_CALC_FOUND_ROWS: Pagination syntax issue"
+              },
+              "fullDescription": {
+                "text": "SQL_CALC_FOUND_ROWS is MySQL-specific and removed from modern MySQL guidance; PostgreSQL needs a separate count query or window count."
+              },
+              "properties": {
+                "category": "Pagination syntax issue",
+                "severity": "critical"
+              }
+            },
+            {
+              "id": "MYSQL_CASE_001",
+              "name": "Case sensitivity",
+              "shortDescription": {
+                "text": "Mixed-case quoted identifier: Case sensitivity"
+              },
+              "fullDescription": {
+                "text": "Quoted mixed-case identifiers remain case-sensitive in PostgreSQL and often break code expecting case-insensitive lookup."
+              },
+              "properties": {
+                "category": "Case sensitivity",
+                "severity": "medium"
+              }
+            }
+          ]
+        }
+      },
+      "properties": {
+        "finding_count": 37,
+        "readiness_score": 15.4,
+        "readiness_status": "Not ready for cutover",
+        "validation_mode": "sqlglot",
+        "validation_summary": {
+          "validation_mode": "sqlglot",
+          "requested_validation_mode": "sqlglot",
+          "validated_count": 22,
+          "needs_review_count": 15,
+          "failed_count": 0,
+          "postgres_dsn_configured": false,
+          "postgres_dsn_masked": "",
+          "postgres_sandbox_available": false,
+          "postgres_sandbox_used": false,
+          "prepare_success_count": 0,
+          "explain_success_count": 0,
+          "sandbox_warnings": []
+        },
+        "llm_summary": {
+          "llm_enabled": false,
+          "llm_model": null,
+          "improved_findings": 0,
+          "fallback_used": true,
+          "fallback_count": 37,
+          "redaction_count": 0
+        },
+        "security_summary": {
+          "security_redaction_enabled": true,
+          "redaction_count": 5,
+          "redaction_types": [
+            "database_url"
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "MYSQL_CONN_001",
+          "level": "error",
+          "message": {
+            "text": "MySQL connection URL: Connection URL"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/config/database.py"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 86,
+            "category": "Connection URL",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "postgresql+psycopg2://user:password@host:5432/database",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_ORM_SQLA_002",
+          "level": "warning",
+          "message": {
+            "text": "SQLAlchemy MySQL dialect import: ORM migration risk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/models/order.py"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 53,
+            "category": "ORM migration risk",
+            "validation_status": "NEEDS_REVIEW",
+            "suggested_fix": "Replace MySQL dialect imports with portable SQLAlchemy types or PostgreSQL dialect types.",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_ORM_SQLA_003",
+          "level": "warning",
+          "message": {
+            "text": "SQLAlchemy mysql.TINYINT usage: ORM migration risk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/models/order.py"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 49,
+            "category": "ORM migration risk",
+            "validation_status": "NEEDS_REVIEW",
+            "suggested_fix": "Use sqlalchemy.Boolean or sqlalchemy.SmallInteger based on the domain semantics.",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_ORM_SQLA_004",
+          "level": "warning",
+          "message": {
+            "text": "SQLAlchemy MySQL large text/blob types: ORM migration risk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/models/order.py"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 49,
+            "category": "ORM migration risk",
+            "validation_status": "NEEDS_REVIEW",
+            "suggested_fix": "Use sqlalchemy.Text or sqlalchemy.LargeBinary for PostgreSQL-compatible models.",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_TABLE_001",
+          "level": "warning",
+          "message": {
+            "text": "MySQL charset table option: MySQL table option"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/models/order.py"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 38,
+            "category": "MySQL table option",
+            "validation_status": "NEEDS_REVIEW",
+            "suggested_fix": "Remove mysql_charset and rely on the PostgreSQL database encoding.",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_TABLE_002",
+          "level": "warning",
+          "message": {
+            "text": "MySQL engine table option: MySQL table option"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/models/order.py"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 38,
+            "category": "MySQL table option",
+            "validation_status": "NEEDS_REVIEW",
+            "suggested_fix": "Remove mysql_engine from SQLAlchemy table options.",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_AGG_001",
+          "level": "error",
+          "message": {
+            "text": "MySQL GROUP_CONCAT aggregate: Unsupported function"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/models/order.py"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 77,
+            "category": "Unsupported function",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "string_agg(actor.name, ',')",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_ORM_SQLA_001",
+          "level": "error",
+          "message": {
+            "text": "SQLAlchemy func.group_concat: ORM migration risk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/models/order.py"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 77,
+            "category": "ORM migration risk",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "func.string_agg(Order.status, ',')",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_AGG_001",
+          "level": "error",
+          "message": {
+            "text": "MySQL GROUP_CONCAT aggregate: Unsupported function"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/reports/sales.py"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 77,
+            "category": "Unsupported function",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "string_agg(actor.name, ',')",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_PROC_001",
+          "level": "warning",
+          "message": {
+            "text": "MySQL stored procedure call: Stored procedure risk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/reports/sales.py"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 57,
+            "category": "Stored procedure risk",
+            "validation_status": "NEEDS_REVIEW",
+            "suggested_fix": "Review and rewrite rewards.calculate_tier in PL/pgSQL, then call it with PostgreSQL function or procedure syntax.",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_FUNC_004",
+          "level": "warning",
+          "message": {
+            "text": "MySQL DATE_FORMAT function: Date/time behavior risk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/reports/sales.py"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 55,
+            "category": "Date/time behavior risk",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "to_char(payment.payment_date, 'YYYY-MM-DD')",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_TIME_002",
+          "level": "warning",
+          "message": {
+            "text": "MySQL NOW and SYSDATE behavior: Date/time behavior risk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/reports/sales.py"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 32,
+            "category": "Date/time behavior risk",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "CURRENT_TIMESTAMP",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_JSON_001",
+          "level": "error",
+          "message": {
+            "text": "MySQL JSON_EXTRACT usage: JSON function mismatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/routes/customer.py"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 82,
+            "category": "JSON function mismatch",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "customer.profile ->> 'city'",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_LIMIT_001",
+          "level": "error",
+          "message": {
+            "text": "MySQL LIMIT offset,count syntax: Pagination syntax issue"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/routes/customer.py"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 81,
+            "category": "Pagination syntax issue",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "SELECT * FROM customer LIMIT 10 OFFSET 20",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_IDENT_001",
+          "level": "warning",
+          "message": {
+            "text": "MySQL backtick identifiers: Identifier quoting issue"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/routes/customer.py"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 61,
+            "category": "Identifier quoting issue",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "\"orders\"",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_DATE_001",
+          "level": "error",
+          "message": {
+            "text": "MySQL zero date literal: Date/time behavior risk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/routes/customer.py"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 67,
+            "category": "Date/time behavior risk",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "NULL",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_JSON_002",
+          "level": "warning",
+          "message": {
+            "text": "MySQL JSON_UNQUOTE usage: JSON function mismatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/routes/customer.py"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 61,
+            "category": "JSON function mismatch",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "customer.profile ->> 'city'",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_JSON_003",
+          "level": "warning",
+          "message": {
+            "text": "MySQL JSON_CONTAINS usage: JSON function mismatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/routes/customer.py"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 62,
+            "category": "JSON function mismatch",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "customer.profile @> '{\"city\":\"Pune\"}'::jsonb",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_FUNC_001",
+          "level": "warning",
+          "message": {
+            "text": "MySQL IFNULL function: Unsupported function"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/routes/customer.py"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 60,
+            "category": "Unsupported function",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "COALESCE(customer.email, 'unknown')",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_FUNC_002",
+          "level": "warning",
+          "message": {
+            "text": "MySQL CONCAT_WS function: Unsupported function"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/routes/customer.py"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 40,
+            "category": "Unsupported function",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "concat_ws(' ', customer.first_name, customer.last_name)",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "DYNAMIC_SQL_001",
+          "level": "warning",
+          "message": {
+            "text": "Dynamic SQL construction: Dynamic SQL risk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/routes/customer.py"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 37,
+            "category": "Dynamic SQL risk",
+            "validation_status": "NEEDS_REVIEW",
+            "suggested_fix": "Use parameterized SQL and add migration tests for the generated query.",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_IDENT_001",
+          "level": "warning",
+          "message": {
+            "text": "MySQL backtick identifiers: Identifier quoting issue"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/routes/customer.py"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 55,
+            "category": "Identifier quoting issue",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "\"orders\"",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_TYPE_001",
+          "level": "warning",
+          "message": {
+            "text": "MySQL TINYINT boolean mapping: Data type mismatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/services/schema_checks.py"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 56,
+            "category": "Data type mismatch",
+            "validation_status": "NEEDS_REVIEW",
+            "suggested_fix": "active boolean NOT NULL DEFAULT true",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_TYPE_002",
+          "level": "warning",
+          "message": {
+            "text": "MySQL ENUM mapping: Data type mismatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/services/schema_checks.py"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 58,
+            "category": "Data type mismatch",
+            "validation_status": "NEEDS_REVIEW",
+            "suggested_fix": "CREATE TYPE order_status AS ENUM ('new', 'paid', 'shipped', 'cancelled')",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_TYPE_003",
+          "level": "warning",
+          "message": {
+            "text": "MySQL UNSIGNED integer usage: Data type mismatch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/services/schema_checks.py"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 57,
+            "category": "Data type mismatch",
+            "validation_status": "NEEDS_REVIEW",
+            "suggested_fix": "customer_id bigint CHECK (customer_id >= 0)",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_PROC_002",
+          "level": "warning",
+          "message": {
+            "text": "MySQL procedure body migration: Stored procedure risk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/services/schema_checks.py"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 64,
+            "category": "Stored procedure risk",
+            "validation_status": "NEEDS_REVIEW",
+            "suggested_fix": "Rewrite the procedure body as PL/pgSQL and validate behavior with migration tests.",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_TIME_002",
+          "level": "warning",
+          "message": {
+            "text": "MySQL NOW and SYSDATE behavior: Date/time behavior risk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/services/schema_checks.py"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 38,
+            "category": "Date/time behavior risk",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "CURRENT_TIMESTAMP",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_LIMIT_001",
+          "level": "error",
+          "message": {
+            "text": "MySQL LIMIT offset,count syntax: Pagination syntax issue"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/services/search.py"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 81,
+            "category": "Pagination syntax issue",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "SELECT * FROM customer LIMIT 10 OFFSET 20",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_IDENT_001",
+          "level": "warning",
+          "message": {
+            "text": "MySQL backtick identifiers: Identifier quoting issue"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/services/search.py"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 61,
+            "category": "Identifier quoting issue",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "\"orders\"",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_FUNC_003",
+          "level": "error",
+          "message": {
+            "text": "MySQL FIND_IN_SET function: Unsupported function"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/services/search.py"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 71,
+            "category": "Unsupported function",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "'vip' = ANY(string_to_array(customer.tags, ','))",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_PAGINATION_002",
+          "level": "error",
+          "message": {
+            "text": "MySQL SQL_CALC_FOUND_ROWS: Pagination syntax issue"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/services/search.py"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 66,
+            "category": "Pagination syntax issue",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "COUNT(*) OVER () AS total_count",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_CASE_001",
+          "level": "warning",
+          "message": {
+            "text": "Mixed-case quoted identifier: Case sensitivity"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/services/search.py"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 38,
+            "category": "Case sensitivity",
+            "validation_status": "NEEDS_REVIEW",
+            "suggested_fix": "Use unquoted lowercase identifiers such as customer_profile.",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "DYNAMIC_SQL_001",
+          "level": "warning",
+          "message": {
+            "text": "Dynamic SQL construction: Dynamic SQL risk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/services/search.py"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 37,
+            "category": "Dynamic SQL risk",
+            "validation_status": "NEEDS_REVIEW",
+            "suggested_fix": "Use parameterized SQL and add migration tests for the generated query.",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "DYNAMIC_SQL_001",
+          "level": "warning",
+          "message": {
+            "text": "Dynamic SQL construction: Dynamic SQL risk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/services/search.py"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 37,
+            "category": "Dynamic SQL risk",
+            "validation_status": "NEEDS_REVIEW",
+            "suggested_fix": "Use parameterized SQL and add migration tests for the generated query.",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_LIMIT_001",
+          "level": "error",
+          "message": {
+            "text": "MySQL LIMIT offset,count syntax: Pagination syntax issue"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/services/search.py"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 73,
+            "category": "Pagination syntax issue",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "SELECT * FROM customer LIMIT 10 OFFSET 20",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "DYNAMIC_SQL_001",
+          "level": "warning",
+          "message": {
+            "text": "Dynamic SQL construction: Dynamic SQL risk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/services/search.py"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 37,
+            "category": "Dynamic SQL risk",
+            "validation_status": "NEEDS_REVIEW",
+            "suggested_fix": "Use parameterized SQL and add migration tests for the generated query.",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        },
+        {
+          "ruleId": "MYSQL_IDENT_001",
+          "level": "warning",
+          "message": {
+            "text": "MySQL backtick identifiers: Identifier quoting issue"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/demo_sakila/app/services/search.py"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "risk_score": 55,
+            "category": "Identifier quoting issue",
+            "validation_status": "VALIDATED",
+            "suggested_fix": "\"orders\"",
+            "touched_tables": [],
+            "touched_columns": [],
+            "touched_routines": [],
+            "schema_mapping_confidence": 0.0,
+            "validation_mode": "sqlglot",
+            "security_redaction_enabled": true
+          }
+        }
+      ]
+    }
+  ]
+}

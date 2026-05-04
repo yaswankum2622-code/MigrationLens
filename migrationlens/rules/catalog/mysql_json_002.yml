@@ -1,0 +1,20 @@
+rule_id: MYSQL_JSON_002
+name: MySQL JSON_UNQUOTE usage
+category: JSON function mismatch
+severity: high
+risk_level: MIGHT_BREAK
+pattern: JSON_UNQUOTE
+match_type: contains
+explanation: JSON_UNQUOTE is MySQL-specific JSON text extraction behavior; PostgreSQL usually uses ->> or #>> for text extraction.
+postgres_fix: "customer.profile ->> 'city'"
+base_score: 66
+confidence: 0.92
+references:
+  - https://www.postgresql.org/docs/current/functions-json.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT JSON_UNQUOTE(JSON_EXTRACT(profile, '$.city')) FROM customer"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT profile ->> 'city' FROM customer"
+    expected_finding: false

@@ -1,0 +1,20 @@
+rule_id: MYSQL_PAGINATION_002
+name: MySQL SQL_CALC_FOUND_ROWS
+category: Pagination syntax issue
+severity: high
+risk_level: WILL_BREAK
+pattern: SQL_CALC_FOUND_ROWS
+match_type: contains
+explanation: SQL_CALC_FOUND_ROWS is MySQL-specific and removed from modern MySQL guidance; PostgreSQL needs a separate count query or window count.
+postgres_fix: "COUNT(*) OVER () AS total_count"
+base_score: 70
+confidence: 0.94
+references:
+  - https://www.postgresql.org/docs/current/tutorial-window.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT SQL_CALC_FOUND_ROWS * FROM film LIMIT 10"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT COUNT(*) OVER () AS total_count, film.* FROM film LIMIT 10"
+    expected_finding: false

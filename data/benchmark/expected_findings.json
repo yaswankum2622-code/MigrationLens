@@ -1,0 +1,263 @@
+{
+  "expected_findings": [
+    {
+      "rule_id": "MYSQL_CONN_001",
+      "file_contains": "config/database.py",
+      "pattern_contains": "mysql+pymysql://***:***@localhost:3306/sakila",
+      "expected_severity": "critical",
+      "expected_risk_level": "WILL_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_ORM_SQLA_002",
+      "file_contains": "models/order.py",
+      "pattern_contains": "from sqlalchemy.dialects.mysql import INTEGER, LONGBLOB, MEDIUMTEXT, TINYINT",
+      "expected_severity": "high",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_ORM_SQLA_003",
+      "file_contains": "models/order.py",
+      "pattern_contains": "from sqlalchemy.dialects.mysql import INTEGER, LONGBLOB, MEDIUMTEXT, TINYINT",
+      "expected_severity": "medium",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_ORM_SQLA_004",
+      "file_contains": "models/order.py",
+      "pattern_contains": "from sqlalchemy.dialects.mysql import INTEGER, LONGBLOB, MEDIUMTEXT, TINYINT",
+      "expected_severity": "medium",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_TABLE_001",
+      "file_contains": "models/order.py",
+      "pattern_contains": "mysql_charset=utf8mb4",
+      "expected_severity": "medium",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_TABLE_002",
+      "file_contains": "models/order.py",
+      "pattern_contains": "mysql_engine=InnoDB",
+      "expected_severity": "medium",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_AGG_001",
+      "file_contains": "models/order.py",
+      "pattern_contains": "func.group_concat(orders.c.status)",
+      "expected_severity": "critical",
+      "expected_risk_level": "WILL_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_ORM_SQLA_001",
+      "file_contains": "models/order.py",
+      "pattern_contains": "func.group_concat(orders.c.status)",
+      "expected_severity": "critical",
+      "expected_risk_level": "WILL_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_AGG_001",
+      "file_contains": "reports/sales.py",
+      "pattern_contains": "SELECT c.customer_id, GROUP_CONCAT(a.name ORDER BY a.name SEPARATOR ',') AS actors FROM customer c JOIN rental r ON r.customer_id = c.customer_id JOIN inventory i ON i.inventory_id = r.inventory_id JOIN film_actor fa ON fa.film_id = i.film_id JOIN actor a ON a.actor_id = fa.actor_id GROUP BY c.customer_id",
+      "expected_severity": "critical",
+      "expected_risk_level": "WILL_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_PROC_001",
+      "file_contains": "reports/sales.py",
+      "pattern_contains": "CALL rewards.calculate_tier(%s)",
+      "expected_severity": "high",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_FUNC_004",
+      "file_contains": "reports/sales.py",
+      "pattern_contains": "SELECT DATE_FORMAT(payment.payment_date, '%Y-%m-%d') AS paid_on, NOW() AS exported_at, SYSDATE() AS mysql_clock FROM payment",
+      "expected_severity": "high",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_TIME_002",
+      "file_contains": "reports/sales.py",
+      "pattern_contains": "SELECT DATE_FORMAT(payment.payment_date, '%Y-%m-%d') AS paid_on, NOW() AS exported_at, SYSDATE() AS mysql_clock FROM payment",
+      "expected_severity": "medium",
+      "expected_risk_level": "REVIEW_REQUIRED"
+    },
+    {
+      "rule_id": "MYSQL_JSON_001",
+      "file_contains": "routes/customer.py",
+      "pattern_contains": "SELECT customer_id, first_name, JSON_EXTRACT(customer.profile, '$.city') AS city FROM customer WHERE JSON_EXTRACT(customer.profile, '$.city') = %s ORDER BY customer_id LIMIT 20, 10",
+      "expected_severity": "critical",
+      "expected_risk_level": "WILL_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_LIMIT_001",
+      "file_contains": "routes/customer.py",
+      "pattern_contains": "SELECT customer_id, first_name, JSON_EXTRACT(customer.profile, '$.city') AS city FROM customer WHERE JSON_EXTRACT(customer.profile, '$.city') = %s ORDER BY customer_id LIMIT 20, 10",
+      "expected_severity": "critical",
+      "expected_risk_level": "WILL_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_IDENT_001",
+      "file_contains": "routes/customer.py",
+      "pattern_contains": "SELECT * FROM `orders` WHERE order_id = {expr}",
+      "expected_severity": "high",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_DATE_001",
+      "file_contains": "routes/customer.py",
+      "pattern_contains": "SELECT * FROM customer WHERE created_at = '0000-00-00'",
+      "expected_severity": "critical",
+      "expected_risk_level": "WILL_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_JSON_002",
+      "file_contains": "routes/customer.py",
+      "pattern_contains": "SELECT JSON_UNQUOTE(JSON_OBJECT('city', 'Pune')) AS city_text FROM customer WHERE JSON_CONTAINS(customer.profile, JSON_OBJECT('city', 'Pune'))",
+      "expected_severity": "high",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_JSON_003",
+      "file_contains": "routes/customer.py",
+      "pattern_contains": "SELECT JSON_UNQUOTE(JSON_OBJECT('city', 'Pune')) AS city_text FROM customer WHERE JSON_CONTAINS(customer.profile, JSON_OBJECT('city', 'Pune'))",
+      "expected_severity": "high",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_FUNC_001",
+      "file_contains": "routes/customer.py",
+      "pattern_contains": "SELECT IFNULL(customer.email, 'unknown') AS email, CONCAT_WS(' ', customer.first_name, customer.last_name) AS full_name FROM customer",
+      "expected_severity": "high",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_FUNC_002",
+      "file_contains": "routes/customer.py",
+      "pattern_contains": "SELECT IFNULL(customer.email, 'unknown') AS email, CONCAT_WS(' ', customer.first_name, customer.last_name) AS full_name FROM customer",
+      "expected_severity": "medium",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "DYNAMIC_SQL_001",
+      "file_contains": "routes/customer.py",
+      "pattern_contains": "f\"SELECT * FROM `orders` WHERE order_id = {order_id}\"",
+      "expected_severity": "high",
+      "expected_risk_level": "REVIEW_REQUIRED"
+    },
+    {
+      "rule_id": "MYSQL_IDENT_001",
+      "file_contains": "routes/customer.py",
+      "pattern_contains": "f\"SELECT * FROM `orders` WHERE order_id = {order_id}\"",
+      "expected_severity": "high",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_TYPE_001",
+      "file_contains": "services/schema_checks.py",
+      "pattern_contains": "CREATE TABLE migration_probe ( active TINYINT(1) NOT NULL DEFAULT 1, status ENUM('new','paid','shipped','cancelled') NOT NULL, customer_id INT UNSIGNED NOT NULL )",
+      "expected_severity": "high",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_TYPE_002",
+      "file_contains": "services/schema_checks.py",
+      "pattern_contains": "CREATE TABLE migration_probe ( active TINYINT(1) NOT NULL DEFAULT 1, status ENUM('new','paid','shipped','cancelled') NOT NULL, customer_id INT UNSIGNED NOT NULL )",
+      "expected_severity": "high",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_TYPE_003",
+      "file_contains": "services/schema_checks.py",
+      "pattern_contains": "CREATE TABLE migration_probe ( active TINYINT(1) NOT NULL DEFAULT 1, status ENUM('new','paid','shipped','cancelled') NOT NULL, customer_id INT UNSIGNED NOT NULL )",
+      "expected_severity": "high",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_PROC_002",
+      "file_contains": "services/schema_checks.py",
+      "pattern_contains": "DELIMITER // CREATE PROCEDURE rewards.recalculate() BEGIN SELECT NOW(); END // DELIMITER ;",
+      "expected_severity": "high",
+      "expected_risk_level": "REVIEW_REQUIRED"
+    },
+    {
+      "rule_id": "MYSQL_TIME_002",
+      "file_contains": "services/schema_checks.py",
+      "pattern_contains": "DELIMITER // CREATE PROCEDURE rewards.recalculate() BEGIN SELECT NOW(); END // DELIMITER ;",
+      "expected_severity": "medium",
+      "expected_risk_level": "REVIEW_REQUIRED"
+    },
+    {
+      "rule_id": "MYSQL_LIMIT_001",
+      "file_contains": "services/search.py",
+      "pattern_contains": "SELECT * FROM film WHERE title LIKE '%{}%' LIMIT 20, 10",
+      "expected_severity": "critical",
+      "expected_risk_level": "WILL_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_IDENT_001",
+      "file_contains": "services/search.py",
+      "pattern_contains": "SELECT * FROM `orders` WHERE status = '%s'",
+      "expected_severity": "high",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_FUNC_003",
+      "file_contains": "services/search.py",
+      "pattern_contains": "SELECT * FROM customer WHERE FIND_IN_SET(%s, customer.tags)",
+      "expected_severity": "critical",
+      "expected_risk_level": "WILL_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_PAGINATION_002",
+      "file_contains": "services/search.py",
+      "pattern_contains": "SELECT SQL_CALC_FOUND_ROWS * FROM film ORDER BY title LIMIT 10",
+      "expected_severity": "critical",
+      "expected_risk_level": "WILL_BREAK"
+    },
+    {
+      "rule_id": "MYSQL_CASE_001",
+      "file_contains": "services/search.py",
+      "pattern_contains": "SELECT \"CustomerProfile\" FROM customer",
+      "expected_severity": "medium",
+      "expected_risk_level": "MIGHT_BREAK"
+    },
+    {
+      "rule_id": "DYNAMIC_SQL_001",
+      "file_contains": "services/search.py",
+      "pattern_contains": "\"SELECT * FROM customer WHERE first_name LIKE '%\" + term + \"%'\"",
+      "expected_severity": "medium",
+      "expected_risk_level": "REVIEW_REQUIRED"
+    },
+    {
+      "rule_id": "DYNAMIC_SQL_001",
+      "file_contains": "services/search.py",
+      "pattern_contains": "\"SELECT * FROM film WHERE title LIKE '%{}%' LIMIT 20, 10\".format(title)",
+      "expected_severity": "high",
+      "expected_risk_level": "REVIEW_REQUIRED"
+    },
+    {
+      "rule_id": "MYSQL_LIMIT_001",
+      "file_contains": "services/search.py",
+      "pattern_contains": "\"SELECT * FROM film WHERE title LIKE '%{}%' LIMIT 20, 10\".format(title)",
+      "expected_severity": "critical",
+      "expected_risk_level": "WILL_BREAK"
+    },
+    {
+      "rule_id": "DYNAMIC_SQL_001",
+      "file_contains": "services/search.py",
+      "pattern_contains": "\"SELECT * FROM `orders` WHERE status = '%s'\" % status",
+      "expected_severity": "high",
+      "expected_risk_level": "REVIEW_REQUIRED"
+    },
+    {
+      "rule_id": "MYSQL_IDENT_001",
+      "file_contains": "services/search.py",
+      "pattern_contains": "\"SELECT * FROM `orders` WHERE status = '%s'\" % status",
+      "expected_severity": "high",
+      "expected_risk_level": "MIGHT_BREAK"
+    }
+  ]
+}

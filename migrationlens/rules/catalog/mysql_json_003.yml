@@ -1,0 +1,20 @@
+rule_id: MYSQL_JSON_003
+name: MySQL JSON_CONTAINS usage
+category: JSON function mismatch
+severity: high
+risk_level: MIGHT_BREAK
+pattern: JSON_CONTAINS
+match_type: contains
+explanation: JSON_CONTAINS is MySQL-specific; PostgreSQL JSONB containment uses the @> operator with jsonb values.
+postgres_fix: "customer.profile @> '{\"city\":\"Pune\"}'::jsonb"
+base_score: 68
+confidence: 0.92
+references:
+  - https://www.postgresql.org/docs/current/functions-json.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT * FROM customer WHERE JSON_CONTAINS(profile, JSON_OBJECT('city', 'Pune'))"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT * FROM customer WHERE profile @> '{\"city\":\"Pune\"}'::jsonb"
+    expected_finding: false

@@ -1,0 +1,21 @@
+rule_id: ORACLE_PLSQL_001
+name: Oracle PL/SQL routine review
+category: Stored procedure risk
+severity: high
+risk_level: REVIEW_REQUIRED
+pattern: '\bCREATE\s+(OR\s+REPLACE\s+)?(PROCEDURE|PACKAGE|FUNCTION)\b|\bPL/SQL\b'
+match_type: regex
+source_dialect: oracle
+explanation: Oracle PL/SQL routines and packages require manual migration to PL/pgSQL or application code.
+postgres_fix: "Review routine body and rewrite in PL/pgSQL or move logic into application services."
+base_score: 62
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/plpgsql.html
+test_fixtures:
+  - name: positive_example
+    input: "CREATE OR REPLACE PROCEDURE recalc_bonus AS BEGIN NULL; END;"
+    expected_finding: true
+  - name: negative_example
+    input: "CREATE TABLE employees (id integer)"
+    expected_finding: false

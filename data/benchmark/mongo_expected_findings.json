@@ -1,0 +1,17 @@
+{
+  "expected_findings": [
+    {"rule_id": "MONGO_AGG_PIPELINE_001", "file_contains": "app.py", "pattern_contains": "pipeline = [", "expected_severity": "medium", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "MONGO_LOOKUP_001", "file_contains": "app.py", "pattern_contains": "$lookup", "expected_severity": "medium", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "MONGO_ELEMMATCH_001", "file_contains": "app.py", "pattern_contains": "$elemMatch", "expected_severity": "medium", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "MONGO_NESTED_DOC_001", "file_contains": "app.py", "pattern_contains": "$elemMatch", "expected_severity": "low", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "MONGO_REGEX_001", "file_contains": "app.py", "pattern_contains": "$regex", "expected_severity": "medium", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "MONGO_UNWIND_001", "file_contains": "app.py", "pattern_contains": "$unwind", "expected_severity": "medium", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "MONGO_AGG_PIPELINE_001", "file_contains": "app.py", "pattern_contains": "collection.aggregate", "expected_severity": "medium", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "MONGO_NESTED_DOC_001", "file_contains": "app.py", "pattern_contains": "collection.find({\"name\"", "expected_severity": "low", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "MONGO_REGEX_001", "file_contains": "app.py", "pattern_contains": "collection.find({\"name\"", "expected_severity": "medium", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "MONGO_NESTED_DOC_001", "file_contains": "app.py", "pattern_contains": "find_one", "expected_severity": "low", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "MONGO_OBJECTID_001", "file_contains": "app.py", "pattern_contains": "ObjectId(movie_id)", "expected_severity": "medium", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "MONGO_ARRAY_FIELD_001", "file_contains": "app.py", "pattern_contains": "[\"Drama\", \"Comedy\"]", "expected_severity": "low", "expected_risk_level": "REVIEW_REQUIRED"},
+    {"rule_id": "MONGO_TEXT_SEARCH_001", "file_contains": "app.py", "pattern_contains": "$text", "expected_severity": "medium", "expected_risk_level": "REVIEW_REQUIRED"}
+  ]
+}

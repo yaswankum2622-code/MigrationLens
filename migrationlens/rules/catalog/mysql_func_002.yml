@@ -1,0 +1,20 @@
+rule_id: MYSQL_FUNC_002
+name: MySQL CONCAT_WS function
+category: Unsupported function
+severity: medium
+risk_level: MIGHT_BREAK
+pattern: CONCAT_WS
+match_type: contains
+explanation: CONCAT_WS exists in PostgreSQL, but separator, null handling, and type coercion should be reviewed during migration.
+postgres_fix: "concat_ws(' ', customer.first_name, customer.last_name)"
+base_score: 44
+confidence: 0.85
+references:
+  - https://www.postgresql.org/docs/current/functions-string.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT CONCAT_WS(' ', first_name, last_name) FROM customer"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT first_name || ' ' || last_name FROM customer"
+    expected_finding: false

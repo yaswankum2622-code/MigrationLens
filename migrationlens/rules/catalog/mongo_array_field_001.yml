@@ -1,0 +1,21 @@
+rule_id: MONGO_ARRAY_FIELD_001
+name: MongoDB array field
+category: MongoDB array redesign risk
+severity: medium
+risk_level: REVIEW_REQUIRED
+pattern: '\[[^\]]+\]'
+match_type: regex
+source_dialect: mongodb
+explanation: MongoDB array fields require a PostgreSQL array, JSONB, or child-table decision before migration.
+postgres_fix: "Review access patterns and choose PostgreSQL arrays, JSONB arrays, or normalized child tables."
+base_score: 40
+confidence: 0.75
+references:
+  - https://www.postgresql.org/docs/current/arrays.html
+test_fixtures:
+  - name: positive_example
+    input: '{"genres": ["Drama", "Comedy"]}'
+    expected_finding: true
+  - name: negative_example
+    input: '{"genre": "Drama"}'
+    expected_finding: false

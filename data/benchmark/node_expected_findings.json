@@ -1,0 +1,15 @@
+{
+  "expected_findings": [
+    {"rule_id": "NODE_MYSQL_DIALECT_001", "file_contains": "customer.ts", "pattern_contains": "dialect: \"mysql\"", "expected_severity": "medium", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "MYSQL_IDENT_001", "file_contains": "customer.ts", "pattern_contains": "$queryRaw", "expected_severity": "high", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "MYSQL_JSON_001", "file_contains": "customer.ts", "pattern_contains": "JSON_EXTRACT", "expected_severity": "critical", "expected_risk_level": "WILL_BREAK"},
+    {"rule_id": "MYSQL_LIMIT_001", "file_contains": "customer.ts", "pattern_contains": "LIMIT 20, 10", "expected_severity": "critical", "expected_risk_level": "WILL_BREAK"},
+    {"rule_id": "NODE_PRISMA_QUERY_RAW_001", "file_contains": "customer.ts", "pattern_contains": "$queryRaw", "expected_severity": "medium", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "MYSQL_AGG_001", "file_contains": "customer.ts", "pattern_contains": "GROUP_CONCAT", "expected_severity": "critical", "expected_risk_level": "WILL_BREAK"},
+    {"rule_id": "NODE_SEQUELIZE_QUERY_001", "file_contains": "customer.ts", "pattern_contains": "sequelize.query", "expected_severity": "medium", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "MYSQL_IDENT_001", "file_contains": "customer.ts", "pattern_contains": "`orders`", "expected_severity": "high", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "NODE_SEQUELIZE_QUERY_001", "file_contains": "customer.ts", "pattern_contains": "Sequelize.literal", "expected_severity": "medium", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "MYSQL_PROC_001", "file_contains": "customer.ts", "pattern_contains": "CALL rewards.calculate_tier", "expected_severity": "high", "expected_risk_level": "MIGHT_BREAK"},
+    {"rule_id": "NODE_SEQUELIZE_QUERY_001", "file_contains": "customer.ts", "pattern_contains": "CALL rewards.calculate_tier", "expected_severity": "medium", "expected_risk_level": "MIGHT_BREAK"}
+  ]
+}

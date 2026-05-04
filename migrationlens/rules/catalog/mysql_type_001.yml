@@ -1,0 +1,20 @@
+rule_id: MYSQL_TYPE_001
+name: MySQL TINYINT boolean mapping
+category: Data type mismatch
+severity: high
+risk_level: MIGHT_BREAK
+pattern: "TINYINT\\s*\\(\\s*1\\s*\\)"
+match_type: regex
+explanation: MySQL TINYINT(1) is often used as a boolean convention, while PostgreSQL has a native boolean type.
+postgres_fix: "active boolean NOT NULL DEFAULT true"
+base_score: 62
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/datatype-boolean.html
+test_fixtures:
+  - name: positive_example
+    input: "active TINYINT(1) NOT NULL DEFAULT 1"
+    expected_finding: true
+  - name: negative_example
+    input: "active boolean NOT NULL DEFAULT true"
+    expected_finding: false

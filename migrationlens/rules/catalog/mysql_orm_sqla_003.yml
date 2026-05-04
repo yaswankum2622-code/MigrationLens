@@ -1,0 +1,20 @@
+rule_id: MYSQL_ORM_SQLA_003
+name: SQLAlchemy mysql.TINYINT usage
+category: ORM migration risk
+severity: high
+risk_level: MIGHT_BREAK
+pattern: TINYINT
+match_type: import_statement
+explanation: SQLAlchemy MySQL TINYINT usage often encodes boolean or tiny integer assumptions that should be mapped to Boolean or SmallInteger.
+postgres_fix: "Use sqlalchemy.Boolean or sqlalchemy.SmallInteger based on the domain semantics."
+base_score: 60
+confidence: 0.86
+references:
+  - https://docs.sqlalchemy.org/en/20/core/type_basics.html
+test_fixtures:
+  - name: positive_example
+    input: "from sqlalchemy.dialects.mysql import TINYINT"
+    expected_finding: true
+  - name: negative_example
+    input: "from sqlalchemy import Boolean"
+    expected_finding: false

@@ -1,0 +1,20 @@
+rule_id: MYSQL_FUNC_003
+name: MySQL FIND_IN_SET function
+category: Unsupported function
+severity: high
+risk_level: WILL_BREAK
+pattern: FIND_IN_SET
+match_type: contains
+explanation: FIND_IN_SET is MySQL-specific and usually indicates comma-separated values that need array, join table, or string_to_array handling in PostgreSQL.
+postgres_fix: "'vip' = ANY(string_to_array(customer.tags, ','))"
+base_score: 76
+confidence: 0.94
+references:
+  - https://www.postgresql.org/docs/current/functions-array.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT * FROM customer WHERE FIND_IN_SET('vip', tags)"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT * FROM customer WHERE 'vip' = ANY(tags)"
+    expected_finding: false

@@ -1,0 +1,21 @@
+rule_id: ORACLE_MERGE_001
+name: Oracle MERGE review
+category: Oracle SQL dialect incompatibility
+severity: high
+risk_level: MIGHT_BREAK
+pattern: 'MERGE\s+INTO'
+match_type: regex
+source_dialect: oracle
+explanation: Oracle MERGE syntax and matching semantics need review before translating to PostgreSQL MERGE or INSERT ON CONFLICT.
+postgres_fix: "Review target PostgreSQL version and rewrite as MERGE or INSERT ... ON CONFLICT."
+base_score: 62
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/sql-merge.html
+test_fixtures:
+  - name: positive_example
+    input: "MERGE INTO payroll p USING bonus b ON (p.id = b.id)"
+    expected_finding: true
+  - name: negative_example
+    input: "INSERT INTO payroll VALUES (1)"
+    expected_finding: false

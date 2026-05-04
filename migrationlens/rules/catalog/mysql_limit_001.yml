@@ -1,0 +1,20 @@
+rule_id: MYSQL_LIMIT_001
+name: MySQL LIMIT offset,count syntax
+category: Pagination syntax issue
+severity: critical
+risk_level: WILL_BREAK
+pattern: "LIMIT\\s+\\d+\\s*,\\s*\\d+"
+match_type: regex
+explanation: MySQL accepts LIMIT offset,count, while PostgreSQL expects LIMIT count OFFSET offset.
+postgres_fix: "SELECT * FROM customer LIMIT 10 OFFSET 20"
+base_score: 88
+confidence: 0.95
+references:
+  - https://www.postgresql.org/docs/current/queries-limit.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT * FROM customer LIMIT 20, 10"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT * FROM customer LIMIT 10 OFFSET 20"
+    expected_finding: false

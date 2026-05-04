@@ -1,0 +1,22 @@
+{
+  "summary": {
+    "scanned_file_count": 1,
+    "potential_secret_patterns_found": 1,
+    "classification_counts": {
+      "ENV_VAR_NAME_ONLY": 1
+    },
+    "real_secret_count": 0,
+    "needs_review_count": 0,
+    "release_gate_passed": true
+  },
+  "findings": [
+    {
+      "file_path": ".env.example",
+      "line_number": 1,
+      "redaction_type": "env_assignment_empty",
+      "classification": "ENV_VAR_NAME_ONLY",
+      "masked_preview": "GEMINI_API_KEY=[REDACTED]",
+      "recommended_action": "No change required."
+    }
+  ]
+}

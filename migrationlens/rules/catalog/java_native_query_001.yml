@@ -1,0 +1,21 @@
+rule_id: JAVA_NATIVE_QUERY_001
+name: Java native SQL query
+category: Application-code scanning
+severity: medium
+risk_level: REVIEW_REQUIRED
+pattern: 'createNativeQuery|@Query'
+match_type: regex
+source_dialect: java
+explanation: Java native SQL bypasses ORM portability and should be reviewed for MySQL-specific SQL.
+postgres_fix: "Review native SQL strings and add PostgreSQL migration tests."
+base_score: 46
+confidence: 0.85
+references:
+  - https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html
+test_fixtures:
+  - name: positive_example
+    input: 'entityManager.createNativeQuery("SELECT * FROM customer")'
+    expected_finding: true
+  - name: negative_example
+    input: "repository.findByCustomerId(id)"
+    expected_finding: false

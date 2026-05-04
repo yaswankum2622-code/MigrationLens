@@ -1,0 +1,21 @@
+rule_id: ORACLE_DECODE_001
+name: Oracle DECODE function
+category: Unsupported function
+severity: high
+risk_level: MIGHT_BREAK
+pattern: '\bDECODE\s*\('
+match_type: regex
+source_dialect: oracle
+explanation: Oracle DECODE should be translated to PostgreSQL CASE expressions with explicit null and type handling.
+postgres_fix: "CASE expression matching the DECODE branches."
+base_score: 58
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/functions-conditional.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT DECODE(status, 'A', 1, 0) FROM employees"
+    expected_finding: true
+  - name: negative_example
+    input: "SELECT CASE status WHEN 'A' THEN 1 ELSE 0 END FROM employees"
+    expected_finding: false

@@ -1,0 +1,21 @@
+rule_id: MONGO_OBJECTID_001
+name: MongoDB ObjectId mapping
+category: Data type mismatch
+severity: medium
+risk_level: REVIEW_REQUIRED
+pattern: '\bObjectId\s*\('
+match_type: regex
+source_dialect: mongodb
+explanation: MongoDB ObjectId values need an explicit PostgreSQL representation such as uuid, text, or generated identity plus mapping.
+postgres_fix: "Choose uuid/text/identity mapping and add migration conversion tests."
+base_score: 45
+confidence: 0.85
+references:
+  - https://www.postgresql.org/docs/current/datatype-uuid.html
+test_fixtures:
+  - name: positive_example
+    input: "ObjectId(movie_id)"
+    expected_finding: true
+  - name: negative_example
+    input: "uuid.UUID(movie_id)"
+    expected_finding: false

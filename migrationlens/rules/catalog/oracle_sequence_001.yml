@@ -1,0 +1,21 @@
+rule_id: ORACLE_SEQUENCE_001
+name: Oracle sequence syntax
+category: Data type mismatch
+severity: medium
+risk_level: REVIEW_REQUIRED
+pattern: '\b(NEXTVAL|CURRVAL)\b'
+match_type: regex
+source_dialect: oracle
+explanation: Oracle sequence references use object.member syntax and should be reviewed against PostgreSQL nextval/currval function calls.
+postgres_fix: "Use nextval('sequence_name') or GENERATED identity columns where appropriate."
+base_score: 45
+confidence: 0.85
+references:
+  - https://www.postgresql.org/docs/current/functions-sequence.html
+test_fixtures:
+  - name: positive_example
+    input: "SELECT employee_seq.NEXTVAL FROM DUAL"
+    expected_finding: true
+  - name: negative_example
+    input: "CREATE TABLE employees (id integer GENERATED ALWAYS AS IDENTITY)"
+    expected_finding: false

@@ -1,0 +1,21 @@
+rule_id: MONGO_ELEMMATCH_001
+name: MongoDB elemMatch query
+category: MongoDB JSON/array redesign risk
+severity: medium
+risk_level: REVIEW_REQUIRED
+pattern: "$elemMatch"
+match_type: contains
+source_dialect: mongodb
+explanation: MongoDB $elemMatch over nested arrays needs a PostgreSQL JSONB, array, or normalized table design decision.
+postgres_fix: "Review whether to use JSONB containment, PostgreSQL arrays, or a child table."
+base_score: 48
+confidence: 0.9
+references:
+  - https://www.postgresql.org/docs/current/functions-json.html
+test_fixtures:
+  - name: positive_example
+    input: '{"genres": {"$elemMatch": {"$regex": "^Drama"}}}'
+    expected_finding: true
+  - name: negative_example
+    input: '{"genres": "Drama"}'
+    expected_finding: false
